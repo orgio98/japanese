@@ -292,28 +292,23 @@
             </div>
             <p class="text-slate-600 dark:text-slate-300"><b>ク</b>는 위가 막혀있고, <b>ケ</b>는 위가 열려있으며, <b>タ</b>는 <b>ク</b> 안쪽에 짧은 획이 하나 더 있습니다.</p>
           </div>
-        </div>
-      </div>
 
-      <!-- Inline Kana Quiz Modal / Panel -->
-      <div id="kanaQuizModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">문자 인식 스피드 퀴즈</span>
-            <button onclick="closeKanaQuiz()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">
+            <div class="flex items-center gap-2 font-jp text-lg font-black text-indigo-600 dark:text-indigo-400 mb-1">
+              <button onclick="speakJP('は')" class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 shadow-sm">は (하)</button>
+              <span>vs</span>
+              <button onclick="speakJP('ほ')" class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 shadow-sm">ほ (호)</button>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300">오른쪽 가로획이 1줄이면 <b>は(하)</b>, 2줄이면 <b>ほ(호)</b>입니다. (ま도 가로획 2줄!)</p>
           </div>
-          <div class="text-center py-4 bg-slate-50 dark:bg-slate-800/70 rounded-2xl">
-            <div id="kqPromptType" class="text-xs text-slate-500 dark:text-slate-400 mb-1">다음 글자의 발음은?</div>
-            <div id="kqChar" class="font-jp text-6xl font-black text-slate-900 dark:text-white my-2">し</div>
-            <button onclick="speakJP(currentKanaQuiz.char)" class="mt-1 px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
-              🔊 발음 다시 듣기
-            </button>
-          </div>
-          <div id="kqOptions" class="grid grid-cols-2 gap-2.5"></div>
-          <div id="kqFeedback" class="text-center text-xs font-bold min-h-[20px]"></div>
-          <div class="flex justify-between items-center text-xs text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <span>점수: <strong id="kqScore" class="text-indigo-600 dark:text-indigo-400">0</strong></span>
-            <button onclick="nextKanaQuiz()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white font-bold">다음 문제 →</button>
+
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">
+            <div class="flex items-center gap-1.5 font-jp text-lg font-black text-rose-600 dark:text-rose-400 mb-1">
+              <button onclick="speakJP('ウ')" class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 shadow-sm">ウ (우)</button>
+              <button onclick="speakJP('ワ')" class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 shadow-sm">ワ (와)</button>
+              <button onclick="speakJP('フ')" class="px-2 py-0.5 rounded bg-white dark:bg-slate-800 shadow-sm">フ (후)</button>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300"><b>フ</b>에 왼쪽 세로획이 붙으면 <b>ワ</b>, 맨 위에 뚜껑 획이 하나 더 붙으면 <b>ウ</b>입니다.</p>
           </div>
         </div>
       </div>
@@ -562,14 +557,18 @@
 
       <!-- Category Filter & Search -->
       <div class="flex flex-col sm:flex-row gap-2 justify-between">
-        <div class="flex overflow-x-auto no-scrollbar gap-1.5 pb-1">
-          <button data-pcat="all" onclick="setPhraseCategory('all')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">전체</button>
-          <button data-pcat="greeting" onclick="setPhraseCategory('greeting')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">기초 인사</button>
-          <button data-pcat="airport" onclick="setPhraseCategory('airport')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">공항·열차시간</button>
-          <button data-pcat="restaurant" onclick="setPhraseCategory('restaurant')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">식당·예약</button>
-          <button data-pcat="shopping" onclick="setPhraseCategory('shopping')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">쇼핑·가격듣기</button>
-          <button data-pcat="hotel" onclick="setPhraseCategory('hotel')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">호텔·숙소</button>
+        <div id="phraseCategoryBar" class="flex overflow-x-auto no-scrollbar gap-1.5 pb-1">
+          <button data-pcat="all" onclick="setPhraseCategory('all')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">전체 (100)</button>
+          <button data-pcat="greeting" onclick="setPhraseCategory('greeting')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">기초 인사·소개 (12)</button>
+          <button data-pcat="airport" onclick="setPhraseCategory('airport')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">공항·교통·길찾기 (16)</button>
+          <button data-pcat="restaurant" onclick="setPhraseCategory('restaurant')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">식당·카페·이자카야 (20)</button>
+          <button data-pcat="shopping" onclick="setPhraseCategory('shopping')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">쇼핑·편의점·면세 (16)</button>
+          <button data-pcat="hotel" onclick="setPhraseCategory('hotel')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">호텔·숙소 (12)</button>
+          <button data-pcat="numtalk" onclick="setPhraseCategory('numtalk')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">숫자·시간·가격듣기 (14)</button>
+          <button data-pcat="emergency" onclick="setPhraseCategory('emergency')" class="pcat-btn flex-shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300">긴급·약국·분실 (10)</button>
         </div>
+        <input id="phraseSearch" oninput="renderPhraseList()" type="search" placeholder="상황, 한국어 뜻, 발음, 팁 검색..." class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-indigo-500 sm:w-56" />
+      </div>
         <input id="phraseSearch" oninput="renderPhraseList()" type="search" placeholder="상황, 한국어 뜻, 발음 검색..." class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-indigo-500 sm:w-56" />
       </div>
 
@@ -869,7 +868,127 @@
       { q: 'カフェ（　）べんきょうします。', hint: '카페에서 공부합니다 (동작 장소)', options: ['で', 'に', 'を', 'の'], ans: 'で', full: 'カフェで べんきょうします', ko: '카페데 벤쿄-시마스' },
       { q: 'しちじ（　）おきます。', hint: '7시에 일어납니다 (시간 표시)', options: ['に', 'で', 'を', 'は'], ans: 'に', full: 'しちじに おきます', ko: '시치지니 오키마스' },
       { q: 'かんこくご（　）メニューは ありますか。', hint: '한국어(의) 메뉴판은 있습니까?', options: ['の', 'を', 'に', 'も'], ans: 'の', full: 'かんこくごの メニューは ありますか', ko: '칸코쿠고노 메뉴-와 아리마스카' },
-      { q: 'わたし（　）がくせいです。', hint: '저도 학생입니다 (~도)', options: ['も', 'を', 'に', 'で'], ans: 'も', full: 'わたしも がくせいです', ko: '와타시모 가쿠세-데스' }
+      { q: 'わたし（　）がくせいです。', hint: '저도 학생입니다 (~도)', options: ['も', 'を', 'に', 'で'], ans: 'も', full: 'わたしも がくせいです', ko: '와타시모 가쿠세-데스' },
+      { q: 'しんかんせん（　）きょうとに いきます。', hint: '신칸센으로(수단) 교토에 갑니다', options: ['で', 'に', 'を', 'の'], ans: 'で', full: 'しんかんせんで きょうとに いきます', ko: '신칸센데 쿄-토니 이키마스' },
+      { q: 'とうきょう（　）2まい おねがいします。', hint: '도쿄까지 2장 부탁합니다 (~까지)', options: ['まで', 'から', 'に', 'を'], ans: 'まで', full: 'とうきょうまで にまい おねがいします', ko: '토-쿄-마데 니마이 오네가이시마스' },
+      { q: 'きのう すしを（　）。', hint: '어제 초밥을 먹었습니다 (과거 긍정)', options: ['たべました', 'たべます', 'たべません', 'たべるです'], ans: 'たべました', full: 'きのう すしを たべました', ko: '키노- 스시오 타베마시타' },
+      { q: 'ここは とても（　）まちです。', hint: '여기는 매우 조용한 마을입니다 (な형용사 명사수식)', options: ['しずかな', 'しずかい', 'しずかに', 'しずかだ'], ans: 'しずかな', full: 'ここは とても しずかな まちです', ko: '코코와 토테모 시즈카나 마치데스' }
+    ];
+
+    const TRAVEL_PHRASES = [
+      // 1. 기초 인사 · 자기소개 (12 phrases)
+      { id: 'p001', cat: 'greeting', catLabel: '기초 인사', jp: 'おはようございます。', pron: '오하요- 고자이마스', ko: '안녕하세요. (아침 인사)', tip: '오전 10~11시경까지 사용하는 정중한 아침 인사입니다.' },
+      { id: 'p002', cat: 'greeting', catLabel: '기초 인사', jp: 'こんにちは。', pron: '곤니치와', ko: '안녕하세요. (낮 인사)', tip: '낮 시간대 만났을 때 씁니다. 끝 글자 は는 "와"로 발음합니다.' },
+      { id: 'p003', cat: 'greeting', catLabel: '기초 인사', jp: 'こんばんは。', pron: '곤방와', ko: '안녕하세요. (저녁 인사)', tip: '해가 진 뒤 저녁·밤에 만났을 때 쓰는 인사입니다.' },
+      { id: 'p004', cat: 'greeting', catLabel: '기초 인사', jp: 'ありがとうございます。', pron: '아리가토- 고자이마스', ko: '감사합니다.', tip: '가장 정중한 감사 인사입니다. 과거형은 ありがとうございました.' },
+      { id: 'p005', cat: 'greeting', catLabel: '기초 인사', jp: 'すみません。', pron: '스미마셍', ko: '죄송합니다 / 실례합니다 / 저기요.', tip: '사과할 때, 길을 물을 때, 점원을 부를 때 모두 쓰는 만능 표현입니다.' },
+      { id: 'p006', cat: 'greeting', catLabel: '기초 인사', jp: 'ごめんなさい。', pron: '고멘나사이', ko: '미안합니다.', tip: '가까운 사이나 가벼운 실수에 쓰는 사과 표현입니다.' },
+      { id: 'p007', cat: 'greeting', catLabel: '기초 인사', jp: 'はい / いいえ。', pron: '하이 / 이이에', ko: '네 / 아니요.', tip: '거절할 때는 "いいえ、だいじょうぶです(아니요, 괜찮습니다)"가 부드럽습니다.' },
+      { id: 'p008', cat: 'greeting', catLabel: '기초 인사', jp: 'おねがいします。', pron: '오네가이시마스', ko: '부탁합니다.', tip: '주문·예약·결제 등 모든 요청 문장 뒤에 붙입니다.' },
+      { id: 'p009', cat: 'greeting', catLabel: '기초 인사', jp: 'はじめまして。キムと もうします。', pron: '하지메마시테. 키무토 모-시마스', ko: '처음 뵙겠습니다. 김이라고 합니다.', tip: '자신의 성을 넣을 때 "~と もうします"를 쓰면 매우 정중합니다.' },
+      { id: 'p010', cat: 'greeting', catLabel: '기초 인사', jp: 'かんこくから きました。どうぞ よろしく おねがいします。', pron: '칸코쿠카라 키마시타. 도-조 요로시쿠 오네가이시마스', ko: '한국에서 왔습니다. 잘 부탁드립니다.', tip: '첫인사 마무리 멘트로 가장 자연스럽습니다.' },
+      { id: 'p011', cat: 'greeting', catLabel: '기초 인사', jp: 'にほんごが わかりません。', pron: '니홍고가 와카리마셍', ko: '일본어를 잘 모릅니다.', tip: '조금만 알 때는 "すこし わかります(조금 압니다)"라고 합니다.' },
+      { id: 'p012', cat: 'greeting', catLabel: '기초 인사', jp: 'もう いちど おねがいします。', pron: '모- 이치도 오네가이시마스', ko: '한 번 더 말씀해 주세요.', tip: '상대방 말을 못 알아들었을 때 다시 부탁하는 필수 표현입니다.' },
+
+      // 2. 공항 · 교통 · 길찾기 (16 phrases)
+      { id: 'p013', cat: 'airport', catLabel: '공항·교통', jp: 'かんこうで きました。', pron: '칸코-데 키마시타', ko: '관광하러 왔습니다.', tip: '입국 심사 시 방문 목적을 물을 때 답하는 표준 문장입니다.' },
+      { id: 'p014', cat: 'airport', catLabel: '공항·교통', jp: 'みっかかん たいざいします。', pron: '밋카칸 타이자이시마스', ko: '3일간 체류합니다.', tip: '4일: 욧카칸, 5일: 이츠카칸, 1주일: 잇슈-칸.' },
+      { id: 'p015', cat: 'airport', catLabel: '공항·교통', jp: 'とうきょうまで 1まい おねがいします。', pron: '토-쿄-마데 이치마이 오네가이시마스', ko: '도쿄까지 1장 부탁합니다.', tip: '표 장수는 ~まい(이치마이, 니마이, 삼마이)로 셉니다.' },
+      { id: 'p016', cat: 'airport', catLabel: '공항·교통', jp: 'この でんしゃは しんじゅくに いきますか。', pron: '코노 덴샤와 신주쿠니 이키마스카', ko: '이 전철은 신주쿠에 갑니까?', tip: '목적지 지명만 바꾸어 승강장에서 바로 확인할 수 있습니다.' },
+      { id: 'p017', cat: 'airport', catLabel: '공항·교통', jp: 'なんばんせんですか。', pron: '난반센데스카', ko: '몇 번 승강장(플랫폼)입니까?', tip: '역무원에게 플랫폼 번호를 물을 때 씁니다.' },
+      { id: 'p018', cat: 'airport', catLabel: '공항·교통', jp: 'ICカードの チャージ おねがいします。', pron: '아이시-카-도노 챠-지 오네가이시마스', ko: '교통카드 충전 부탁합니다.', tip: '스이카(Suica), 파스모(PASMO), 이코카(ICOCA) 충전 시 사용합니다.' },
+      { id: 'p019', cat: 'airport', catLabel: '공항·교통', jp: 'のりかえは どこですか。', pron: '노리카에와 도코데스카', ko: '환승하는 곳은 어디입니까?', tip: '갈아타는 노선이나 출구를 찾을 때 씁니다.' },
+      { id: 'p020', cat: 'airport', catLabel: '공항·교통', jp: 'ひがしぐちは どちらですか。', pron: '히가시구치와 도치라데스카', ko: '동쪽 출구는 어느 쪽입니까?', tip: '서쪽: にしぐち(니시구치), 남쪽: みなみぐち(미나미구치), 북쪽: きたぐち(키타구치).' },
+      { id: 'p021', cat: 'airport', catLabel: '공항·교통', jp: 'きっぷを なくしました。', pron: '킷푸오 나쿠시마시타', ko: '표를 잃어버렸습니다.', tip: '개찰구 역무원에게 분실 사실을 알릴 때 씁니다.' },
+      { id: 'p022', cat: 'airport', catLabel: '공항·교통', jp: 'タクシーのりばは どこですか。', pron: '타쿠시-노리바와 도코데스카', ko: '택시 승강장은 어디입니까?', tip: '버스 승강장은 バスてい(바스테이) 또는 バスのりば라고 합니다.' },
+      { id: 'p023', cat: 'airport', catLabel: '공항·교통', jp: 'この じゅうしょまで おねがいします。', pron: '코노 쥬-쇼마데 오네가이시마스', ko: '이 주소까지 부탁합니다.', tip: '택시 기사님께 구글맵이나 호텔 주소를 보여주며 말합니다.' },
+      { id: 'p024', cat: 'airport', catLabel: '공항·교통', jp: 'ここで おろして ください。', pron: '코코데 오로시테 쿠다사이', ko: '여기서 내려 주세요.', tip: '목적지 근처에서 택시를 세울 때 쓰는 표현입니다.' },
+      { id: 'p025', cat: 'airport', catLabel: '공항·교통', jp: 'コインロッカーは ありますか。', pron: '코인롯카-와 아리마스카', ko: '코인 로커(물품보관함)가 있습니까?', tip: '역 구내에서 캐리어를 보관할 때 유용합니다.' },
+      { id: 'p026', cat: 'airport', catLabel: '공항·교통', jp: 'おつりは どこから でますか。', pron: '오츠리와 도코카라 데마스카', ko: '거스름돈은 어디서 나옵니까?', tip: '발권기나 정산기에서 잔돈 나오는 곳을 찾을 때 씁니다.' },
+      { id: 'p027', cat: 'airport', catLabel: '공항·교통', jp: 'じゆうせきと していせき、どちらですか。', pron: '지유-세키토 시테이세키, 도치라데스카', ko: '자유석과 지정석 중 어느 쪽입니까?', tip: '특급열차·신칸센 예매 시 좌석 종류를 고를 때 듣게 됩니다.' },
+      { id: 'p028', cat: 'airport', catLabel: '공항·교통', jp: 'あるいて どのくらい かかりますか。', pron: '아루이테 도노쿠라이 카카리마스카', ko: '걸어서 얼마나 걸립니까?', tip: '도보 소요 시간을 물을 때 쓰는 핵심 질문입니다.' },
+
+      // 3. 식당 · 카페 · 이자카야 (20 phrases)
+      { id: 'p029', cat: 'restaurant', catLabel: '식당·카페', jp: 'ふたりです。よやく していません。', pron: '후타리데스. 요야쿠 시테이마셍', ko: '2명입니다. 예약하지 않았습니다.', tip: '1명: 히토리, 2명: 후타리, 3명: 산닌, 4명: 요닌.' },
+      { id: 'p030', cat: 'restaurant', catLabel: '식당·카페', jp: 'きんえんせきで おねがいします。', pron: '킨엔세키데 오네가이시마스', ko: '금연석으로 부탁합니다.', tip: '흡연석은 きつえんせき(키츠엔세키)라고 합니다.' },
+      { id: 'p031', cat: 'restaurant', catLabel: '식당·카페', jp: 'かんこくごの メニューは ありますか。', pron: '칸코쿠고노 메뉴-와 아리마스카', ko: '한국어 메뉴판 있습니까?', tip: '영어 메뉴판은 えいごの メニュー(에이고노 메뉴-)입니다.' },
+      { id: 'p032', cat: 'restaurant', catLabel: '식당·카페', jp: 'おすすめは なんですか。', pron: '오스스메와 난데스카', ko: '추천 메뉴는 무엇입니까?', tip: '가게 대표 메뉴를 물어볼 때 가장 자연스러운 표현입니다.' },
+      { id: 'p033', cat: 'restaurant', catLabel: '식당·카페', jp: 'これと これを ひとつずつ ください。', pron: '코레토 코레오 히토츠즈츠 쿠다사이', ko: '이것과 이것을 하나씩 주세요.', tip: '~ずつ는 "~씩"이라는 뜻으로 메뉴를 각 1개씩 시킬 때 유용합니다.' },
+      { id: 'p034', cat: 'restaurant', catLabel: '식당·카페', jp: 'パクチー ぬきで おねがいします。', pron: '파쿠치- 누키데 오네가이시마스', ko: '고수 빼고 부탁합니다.', tip: '싫어하는 재료 뒤에 "ぬきで(빼고)"만 붙이면 됩니다. (파: ネギ, 얼음: 氷)' },
+      { id: 'p035', cat: 'restaurant', catLabel: '식당·카페', jp: 'おみずを もう ひとつ おねがいします。', pron: '오미즈오 모- 히토츠 오네가이시마스', ko: '물 하나 더 부탁합니다.', tip: '추가 주문 시 "もう ひとつ(하나 더)"를 활용하세요.' },
+      { id: 'p036', cat: 'restaurant', catLabel: '식당·카페', jp: 'とりざらを ください。', pron: '토리자라오 쿠다사이', ko: '앞접시 좀 주세요.', tip: '음식을 나눠 먹을 때 앞접시(取り皿)를 요청하는 표현입니다.' },
+      { id: 'p037', cat: 'restaurant', catLabel: '식당·카페', jp: 'おはしを おとしました。あたらしいのを ください。', pron: '오하시와 오토시마시타. 아타라시이노오 쿠다사이', ko: '젓가락을 떨어뜨렸어요. 새 것으로 주세요.', tip: '숟가락은 スプーン(스푼), 포크는 フォーク(포-쿠)입니다.' },
+      { id: 'p038', cat: 'restaurant', catLabel: '식당·카페', jp: 'なまビールを みっつ ください。', pron: '나마비-루오 밋츠 쿠다사이', ko: '생맥주 3잔 주세요.', tip: '이자카야 첫 주문 필수 표현! 잔 단위로 셀 때는 さんばい(삼바이)도 씁니다.' },
+      { id: 'p039', cat: 'restaurant', catLabel: '식당·카페', jp: 'おとおしは なんですか。', pron: '오토-시와 난데스카', ko: '기본 안주(자릿세)는 무엇입니까?', tip: '일본 이자카야 특유의 유료 기본 안주(お通し)를 확인할 때 씁니다.' },
+      { id: 'p040', cat: 'restaurant', catLabel: '식당·카페', jp: 'とても おいしかったです。ごちそうさまでした。', pron: '토테모 오이시캇타데스. 고치소-사마데시타', ko: '정말 맛있었습니다. 잘 먹었습니다.', tip: '식사를 마치고 나올 때 주방이나 점원에게 건네는 인사입니다.' },
+      { id: 'p041', cat: 'restaurant', catLabel: '식당·카페', jp: 'てんないで めしあがりますか。', pron: '텐나이데 메시아가리마스카', ko: '매장에서 드시고 가십니까? (점원 질문)', tip: '카페·패스트푸드점 점원의 단골 질문입니다. 매장 식사는 てんないで(텐나이데).' },
+      { id: 'p042', cat: 'restaurant', catLabel: '식당·카페', jp: 'もちかえり できますか。', pron: '모치카에리 데키마스카', ko: '포장(테이크아웃) 됩니까?', tip: '가타카나 외래어 テイクアウト(테이쿠아우토)도 똑같이 통합니다.' },
+      { id: 'p043', cat: 'restaurant', catLabel: '식당·카페', jp: 'アイスアメリカーノの トールサイズを ください。', pron: '아이스아메리카-노노 토-루사이즈오 쿠다사이', ko: '아이스 아메리카노 톨 사이즈 주세요.', tip: '일본 카페는 아메리카노 대신 ブレンドコーヒー(블렌드 커피)가 기본인 곳도 많습니다.' },
+      { id: 'p044', cat: 'restaurant', catLabel: '식당·카페', jp: 'おかいけい おねがいします。', pron: '오카이케- 오네가이시마스', ko: '계산 부탁합니다.', tip: '자리에서 계산할 때 손으로 X자를 그리거나 이 표현을 씁니다.' },
+      { id: 'p045', cat: 'restaurant', catLabel: '식당·카페', jp: 'べつべつで おねがいします。', pron: '베츠베츠데 오네가이시마스', ko: '따로 계산해 주세요. (더치페이)', tip: '한꺼번에 계산할 때는 いっしょに おねがいします(잇쇼니 오네가이시마스).' },
+      { id: 'p046', cat: 'restaurant', catLabel: '식당·카페', jp: 'からく しないで ください。', pron: '카라쿠 시나이데 쿠다사이', ko: '맵지 않게 해 주세요.', tip: '라멘이나 카레 주문 시 매운맛 조절을 요청할 때 씁니다.' },
+      { id: 'p047', cat: 'restaurant', catLabel: '식당·카페', jp: 'アレルギーが あります。', pron: '아레루기-가 아리마스', ko: '알레르기가 있습니다.', tip: '새우: えび(에비), 게: かに(카니), 계란: たまご(타마고), 땅콩: ピーナッツ.' },
+      { id: 'p048', cat: 'restaurant', catLabel: '식당·카페', jp: 'トイレは どちらですか。', pron: '토이레와 도치라데스카', ko: '화장실은 어느 쪽입니까?', tip: '"どこですか"보다 "どちらですか"가 한층 정중한 표현입니다.' },
+
+      // 4. 쇼핑 · 편의점 · 면세 (16 phrases)
+      { id: 'p049', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'みて いる だけです。', pron: '미테 이루 다케데스', ko: '그냥 둘러보는 중입니다.', tip: '직원이 다가와 말을 걸 때 부담 없이 응대하는 표현입니다.' },
+      { id: 'p050', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'ほかの いろは ありますか。', pron: '호카노 이로와 아리마스카', ko: '다른 색상은 있습니까?', tip: '검정: くろ(쿠로), 흰색: しろ(시로), 파랑: あお(아오), 빨강: あか(아카).' },
+      { id: 'p051', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'もう すこし おおきい サイズは ありますか。', pron: '모- 스코시 오-키- 사이즈와 아리마스카', ko: '조금 더 큰 사이즈는 있습니까?', tip: '작은 사이즈는 ちいさい サイズ(치이사이 사이즈)입니다.' },
+      { id: 'p052', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'しちゃく しても いいですか。', pron: '시챠쿠 시테모 이이데스카', ko: '입어 봐도 됩니까?', tip: '탈의실(しちゃくしつ)에서 옷을 입어볼 때 허락을 구하는 표현입니다.' },
+      { id: 'p053', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'あたらしい ざいこは ありますか。', pron: '아타라시이 자이코와 아리마스카', ko: '새 재고(진열 상품 말고 새것) 있습니까?', tip: '디스플레이 상품 외에 새 박스를 요청할 때 씁니다.' },
+      { id: 'p054', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'めんぜい できますか。', pron: '멘제- 데키마스카', ko: '면세(Tax-free) 됩니까?', tip: '면세 카운터는 めんぜいカウンター(멘제- 카운타-)라고 합니다.' },
+      { id: 'p055', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'パスポートを おみせ ください。', pron: '파스포-토오 오미세 쿠다사이', ko: '여권을 보여 주세요. (점원 멘트)', tip: '면세 결제 시 반드시 실물 여권이 필요합니다.' },
+      { id: 'p056', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'ふくろは いりません。だいじょうぶです。', pron: '후쿠로와 이리마셍. 다이죠-부데스', ko: '봉투는 필요 없습니다. 괜찮습니다.', tip: '일본 편의점·마트는 봉투가 유료이므로 점원이 반드시 "ふくろは ごりようですか"라고 묻습니다.' },
+      { id: 'p057', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'ふくろを 1まい おねがいします。', pron: '후쿠로오 이치마이 오네가이시마스', ko: '봉투 1장 부탁합니다.', tip: '봉투가 필요할 때 쓰는 표현입니다.' },
+      { id: 'p058', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'あたためますか。', pron: '아타타메마스카', ko: '데워 드릴까요? (편의점 점원 멘트)', tip: '도시락·삼각김밥 계산 시 점원이 묻는 말입니다. 데울 땐 "はい、おねがいします".' },
+      { id: 'p059', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'おはしを 2ぜん ください。', pron: '오하시오 니젠 쿠다사이', ko: '젓가락 2세트(두 벌) 주세요.', tip: '젓가락은 1ぜん(이치젠), 2ぜん(니젠)으로 셉니다.' },
+      { id: 'p060', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'クレジットカードで はらいます。タッチで。', pron: '쿠레짓토카-도데 하라이마스. 탓치데', ko: '신용카드로 결제하겠습니다. 터치(컨택리스)로요.', tip: '트래블월렛/트래블로그 등 해외 터치 결제 시 "タッチで(탓치데)"라고 말하면 빠릅니다.' },
+      { id: 'p061', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'レシートを ください。', pron: '레시-토오 쿠다사이', ko: '영수증 주세요.', tip: '가계부 정리나 면세 확인을 위해 영수증을 요청할 때 씁니다.' },
+      { id: 'p062', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'プレゼントように ほうそう できますか。', pron: '푸레젠토요-니 호-소- 데키마스카', ko: '선물용으로 포장할 수 있습니까?', tip: '선물 포장(ラッピング, 랏핑구) 가능 여부를 물을 때 씁니다.' },
+      { id: 'p063', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'これは にほんせいですか。', pron: '코레와 니혼세-데스카', ko: '이것은 일본산(Made in Japan)입니까?', tip: '원산지를 확인할 때 쓰는 표현입니다.' },
+      { id: 'p064', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'セールは いつまでですか。', pron: '세-루와 이츠마데데스카', ko: '세일은 언제까지입니까?', tip: '할인 기간을 물어볼 때 씁니다.' },
+
+      // 5. 호텔 · 숙소 (12 phrases)
+      { id: 'p065', cat: 'hotel', catLabel: '호텔·숙소', jp: 'チェックイン おねがいします。よやくした キムです。', pron: '쳇쿠인 오네가이시마스. 요야쿠시타 키무데스', ko: '체크인 부탁합니다. 예약한 김입니다.', tip: '예약자 이름과 여권을 함께 건네며 말합니다.' },
+      { id: 'p066', cat: 'hotel', catLabel: '호텔·숙소', jp: 'チェックインの まえに にもつを あずけられますか。', pron: '쳇쿠인노 마에니 니모츠오 아즈케라레마스카', ko: '체크인 전에 짐을 맡길 수 있습니까?', tip: '오전에 호텔에 먼저 도착해 캐리어를 맡길 때 필수 문장입니다.' },
+      { id: 'p067', cat: 'hotel', catLabel: '호텔·숙소', jp: 'チェックアウトの あとも にもつを あずかって もらえますか。', pron: '쳇쿠아우토노 아토모 니모츠오 아즈캇테 모라에마스카', ko: '체크아웃 후에도 짐을 맡아 주실 수 있습니까?', tip: '귀국 날 마지막 일정 전에 짐을 맡길 때 씁니다.' },
+      { id: 'p068', cat: 'hotel', catLabel: '호텔·숙소', jp: 'Wi-Fiの パスワードは なんですか。', pron: '와이파이노 파스와-도와 난데스카', ko: '와이파이 비밀번호는 무엇입니까?', tip: '객실 안내문이나 카드키 케이스에 적혀 있는 경우도 많습니다.' },
+      { id: 'p069', cat: 'hotel', catLabel: '호텔·숙소', jp: 'ちょうしょくは なんじから なんじまでですか。', pron: '쵸-쇼쿠와 난지카라 난지마데데스카', ko: '조식은 몇 시부터 몇 시까지입니까?', tip: '조식당 위치는 "かいじょうは どこですか(회장은 어디입니까?)"로 묻습니다.' },
+      { id: 'p070', cat: 'hotel', catLabel: '호텔·숙소', jp: 'タオルを もう 2まい ください。', pron: '타오루오 모- 니마이 쿠다사이', ko: '수건 2장 더 주세요.', tip: '프런트 내선전화나 데스크에서 비품을 추가 요청할 때 씁니다.' },
+      { id: 'p071', cat: 'hotel', catLabel: '호텔·숙소', jp: 'へやの そうじは いりません。', pron: '헤야노 소-지와 이리마셍', ko: '방 청소는 필요 없습니다.', tip: '연박 시 객실 청소를 생략하고 싶을 때 말합니다.' },
+      { id: 'p072', cat: 'hotel', catLabel: '호텔·숙소', jp: 'エアコンが うごきません。', pron: '에아콘가 우고키마셍', ko: '에어컨이 작동하지 않습니다.', tip: '고장 신고 시 "[물건]が うごきません" 패턴을 씁니다. (おゆが でません = 뜨거운 물이 안 나옴)' },
+      { id: 'p073', cat: 'hotel', catLabel: '호텔·숙소', jp: 'チェックアウトを 1じかん えんちょう できますか。', pron: '쳇쿠아우토오 이치지칸 엔쵸- 데키마스카', ko: '체크아웃을 1시간 연장할 수 있습니까?', tip: '레이트 체크아웃 가능 여부 및 추가 요금을 문의할 때 씁니다.' },
+      { id: 'p074', cat: 'hotel', catLabel: '호텔·숙소', jp: 'たかい かいの へやを おねがいします。', pron: '타카이 카이노 헤야오 오네가이시마스', ko: '높은 층 방으로 부탁합니다.', tip: '체크인 시 고층 객실을 요청하는 표현입니다.' },
+      { id: 'p075', cat: 'hotel', catLabel: '호텔·숙소', jp: 'カギを へやの なかに おいて きました。', pron: '카기오 헤야노 나카니 오이테 키마시타', ko: '열쇠(카드키)를 방 안에 두고 나왔습니다.', tip: '오토록 문이 잠겼을 때 프런트에 도움을 요청하는 표현입니다.' },
+      { id: 'p076', cat: 'hotel', catLabel: '호텔·숙소', jp: 'タクシーを よんで もらえますか。', pron: '타쿠시-오 욘데 모라에마스카', ko: '택시를 불러 주실 수 있습니까?', tip: '호텔 로비에서 택시 호출을 부탁할 때 씁니다.' },
+
+      // 6. 숫자 · 시간 · 가격 실전 대화 (14 phrases)
+      { id: 'p077', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'しゅうでんは なんじですか。', pron: '슈-덴와 난지데스카', ko: '막차는 몇 시입니까?', tip: '첫차는 しはつ(시하츠), 막차는 しゅうでん(슈-덴)입니다.' },
+      { id: 'p078', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '10じ 15ふん はつ、3ばんせんです。', pron: '쥬-지 쥬-고훈 하츠, 삼반센데스', ko: '10시 15분 출발, 3번 승강장입니다. (역무원 답변)', tip: '시각 뒤 発(はつ, 하츠)는 출발, 着(ちゃく, 챠쿠)는 도착을 뜻합니다.' },
+      { id: 'p079', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'しんかんせんで 2じかん 15ふんぐらいです。', pron: '신칸센데 니지칸 쥬-고훈구라이데스', ko: '신칸센으로 2시간 15분 정도입니다.', tip: '~じ(시각)와 ~じかん(소요 시간)을 구별해서 들으세요.' },
+      { id: 'p080', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '14じ 30ぷんの していせきを 2まい おねがいします。', pron: '쥬-요지 산쥽푼노 시테이세키오 니마이 오네가이시마스', ko: '14시 30분 지정석을 2장 부탁합니다.', tip: '14시는 じゅうよじ(쥬-요지), 30분은 さんじゅっぷん(산쥽푼)으로 읽습니다.' },
+      { id: 'p081', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'あしたの よる 7じに 4にんで よやく できますか。', pron: '아시타노 요루 시치지니 요닌데 요야쿠 데키마스카', ko: '내일 저녁 7시에 4명으로 예약할 수 있습니까?', tip: '7시는 しちじ(시치지), 4명은 よにん(요닌)입니다.' },
+      { id: 'p082', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '7じは いっぱいですが、7じはんなら あいています。', pron: '시치지와 잇파이데스가, 시치지한나라 아이테이마스', ko: '7시는 꽉 찼지만, 7시 반이라면 비어 있습니다. (점원 답변)', tip: 'いっぱい(만석) vs あいています(빈자리 있음)를 꼭 기억하세요.' },
+      { id: 'p083', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'いまから どのくらい まちますか。', pron: '이마카라 도노쿠라이 마치마스카', ko: '지금부터 얼마나 기다립니까?', tip: '웨이팅이 있는 맛집 앞에서 대기 시간을 물을 때 씁니다.' },
+      { id: 'p084', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '20ぷんから 30ぷんぐらい まちます。', pron: '니쥽푼카라 산쥽푼구라이 마치마스', ko: '20분에서 30분 정도 기다립니다. (점원 답변)', tip: '~から ~まで/ぐらい(~부터 ~정도까지) 패턴으로 대기 시간을 안내합니다.' },
+      { id: 'p085', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'これ、ぜいこみで いくらですか。', pron: '코레, 제이코미데 이쿠라데스카', ko: '이거 세금 포함해서 얼마입니까?', tip: '세금 포함은 ぜいこみ(제이코미), 세금 별도는 ぜいべつ(제이베츠)입니다.' },
+      { id: 'p086', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '3,800えんに なります。', pron: '산젠 핫퍄쿠엔니 나리마스', ko: '3,800엔입니다. (점원 계산 멘트)', tip: '3,000(산젠) + 800(핫퍄쿠) 불규칙 발음 조합! 점원은 항상 "~に なります"를 붙입니다.' },
+      { id: 'p087', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'おかいけいは 12,500えんです。', pron: '오카이케-와 이치만 니센 고햐쿠엔데스', ko: '계산 금액은 12,500엔입니다.', tip: '10,000은 반드시 いちまん(이치만)이라고 읽습니다.' },
+      { id: 'p088', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '10,000えんから おあずかりします。', pron: '이치만엔카라 오아즈카리시마스', ko: '10,000엔 받았습니다. (현금 결제 시 점원 멘트)', tip: '현금을 건넸을 때 점원이 금액을 복창하는 표준 멘트입니다.' },
+      { id: 'p089', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '2,450えんの おかえしです。', pron: '니센 욘햐쿠 고쥬-엔노 오카에시데스', ko: '2,450엔 거스름돈입니다. (점원 멘트)', tip: 'おかえし(거스름돈) 또는 おつり(잔돈)와 함께 금액을 말해 줍니다.' },
+      { id: 'p090', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'きょうから 2はく 3にちですね。', pron: '쿄-카라 니하쿠 밋카데스네', ko: '오늘부터 2박 3일이시죠? (호텔 프런트 확인)', tip: '1박: 잇파쿠, 2박: 니하쿠, 3박: 산파쿠, 4박: 욘하쿠.' },
+
+      // 7. 긴급 · 약국 · 분실 · 도움 요청 (10 phrases)
+      { id: 'p091', cat: 'emergency', catLabel: '긴급·도움', jp: 'たすけて ください！', pron: '타스케테 쿠다사이', ko: '도와주세요!', tip: '위급 상황에서 주변에 큰 소리로 도움을 요청할 때 씁니다.' },
+      { id: 'p092', cat: 'emergency', catLabel: '긴급·도움', jp: 'けいさつを よんで ください。', pron: '케-사츠오 욘데 쿠다사이', ko: '경찰을 불러 주세요.', tip: '일본 경찰 긴급전화는 110번, 구급차·소방서는 119번입니다.' },
+      { id: 'p093', cat: 'emergency', catLabel: '긴급·도움', jp: 'きゅうきゅうしゃを よんで ください。', pron: '큐-큐-샤오 욘데 쿠다사이', ko: '구급차를 불러 주세요.', tip: '응급 환자 발생 시 주변 사람이나 호텔에 요청합니다.' },
+      { id: 'p094', cat: 'emergency', catLabel: '긴급·도움', jp: 'さいふを なくしました。', pron: '사이후오 나쿠시마시타', ko: '지갑을 잃어버렸습니다.', tip: '가방: かばん(카방), 스마트폰: スマホ(스마호), 여권: パスポート.' },
+      { id: 'p095', cat: 'emergency', catLabel: '긴급·도움', jp: 'こうばんは どこですか。', pron: '코-방와 도코데스카', ko: '파출소(고반)는 어디입니까?', tip: '분실물 신고는 가까운 역무실이나 파출소(交番)에서 합니다.' },
+      { id: 'p096', cat: 'emergency', catLabel: '긴급·도움', jp: 'ぐあいが わるいです。びょういんに いきたいです。', pron: '구아이가 와루이데스. 뵤-인니 이키타이데스', ko: '몸 상태가 안 좋습니다. 병원에 가고 싶습니다.', tip: '아플 때 호텔 프런트나 안내소에 보여주면 통역 지원 병원을 안내받을 수 있습니다.' },
+      { id: 'p097', cat: 'emergency', catLabel: '긴급·도움', jp: 'あたまが いたいです。ずつうやくは ありますか。', pron: '아타마가 이타이데스. 즈츠-야쿠와 아리마스카', ko: '머리가 아픕니다. 두통약이 있습니까?', tip: '드럭스토어(약국)에서 증상을 말할 때 "[부위]が いたいです"를 씁니다.' },
+      { id: 'p098', cat: 'emergency', catLabel: '긴급·도움', jp: 'おなかが いたいです。いちょうやくを ください。', pron: '오나카가 이타이데스. 이쵸-야쿠오 쿠다사이', ko: '배가 아픕니다. 위장약 주세요.', tip: '감기약은 かぜぐすり(카제구스리), 반창고는 ばんそうこう(반소-코-)입니다.' },
+      { id: 'p099', cat: 'emergency', catLabel: '긴급·도움', jp: 'ねつが あります。', pron: '네츠가 아리마스', ko: '열이 납니다.', tip: '기침이 날 때는 せきが でます(세키가 데마스)라고 합니다.' },
+      { id: 'p100', cat: 'emergency', catLabel: '긴급·도움', jp: 'かんこくごが はなせる スタッフは いますか。', pron: '칸코쿠고가 하나세루 스탓후와 이마스카', ko: '한국어를 할 수 있는 직원이 있습니까?', tip: '공항, 백화점, 대형 호텔, 종합병원 안내 데스크에서 유용한 표현입니다.' }
     ];
 
     const TRAVEL_PHRASES = [
@@ -1535,7 +1654,11 @@
       const keyword = (document.getElementById('phraseSearch').value || '').trim().toLowerCase();
       const filtered = TRAVEL_PHRASES.filter(p => {
         const matchCat = phraseCategory === 'all' || p.cat === phraseCategory;
-        const matchKw = !keyword || p.jp.includes(keyword) || p.pron.toLowerCase().includes(keyword) || p.ko.toLowerCase().includes(keyword);
+        const matchKw = !keyword
+          || p.jp.includes(keyword)
+          || p.pron.toLowerCase().includes(keyword)
+          || p.ko.toLowerCase().includes(keyword)
+          || (p.tip && p.tip.toLowerCase().includes(keyword));
         return matchCat && matchKw;
       });
 
@@ -1553,14 +1676,15 @@
               ? 'bg-indigo-50/90 dark:bg-indigo-950/40 border-indigo-500 shadow-sm'
               : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-300'
           }">
-            <div class="space-y-1">
+            <div class="space-y-1 flex-1 min-w-0">
               <div class="flex items-center gap-2">
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${p.catLabel}</span>
                 ${isActive ? '<span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400">● 쉐도잉 선택됨</span>' : ''}
               </div>
-              <div class="font-jp text-base sm:text-lg font-bold text-slate-900 dark:text-white">${p.jp}</div>
+              <div class="font-jp text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">${p.jp}</div>
               ${showPron ? `<div class="text-xs text-indigo-600 dark:text-indigo-400 font-medium">${p.pron}</div>` : ''}
-              <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold">${p.ko}</div>
+              <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-semibold">${p.ko}</div>
+              ${p.tip ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">💡 ${p.tip}</div>` : ''}
             </div>
             <button onclick="event.stopPropagation(); selectShadowPhrase('${p.id}', true)" class="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center flex-shrink-0 shadow-sm active:scale-95 transition" aria-label="재생">
               🔊
