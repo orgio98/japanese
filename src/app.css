@@ -1,0 +1,87 @@
+/* EchoDeck JP — 스타일 원본. 수정 후 `npm run build` 로 assets/app.css 를 다시 만듭니다. */
+
+/* ---- 자체 호스팅 폰트 (오프라인 지원) ---- */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/inter-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Noto Sans CJK JP 서브셋: 앱에 쓰인 한글·가나·한자만 포함 (tools/subset_fonts.py 로 생성) */
+@font-face {
+  font-family: 'EchoDeck CJK';
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/noto-sans-cjk-jp-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'EchoDeck CJK';
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/noto-sans-cjk-jp-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'EchoDeck CJK';
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/noto-sans-cjk-jp-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'EchoDeck CJK';
+  font-weight: 900;
+  font-display: swap;
+  src: url('fonts/noto-sans-cjk-jp-900.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- 앱 공통 스타일 (기존 index.html 의 <style>) ---- */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-family: 'Inter', 'EchoDeck CJK', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+.font-jp {
+  font-family: 'EchoDeck CJK', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+}
+/* Custom scrollbar hiding for horizontal tab bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+/* Card flip transition */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.15); opacity: 0; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+.speaking-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #4f46e5;
+  animation: pulseRing 1.2s infinite;
+}

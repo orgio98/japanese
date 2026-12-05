@@ -14,86 +14,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="EchoDeck" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        // xs 브레이크포인트가 정의되지 않아 헤더의 스트릭 배지(hidden xs:flex)가 항상 숨겨져 있던 문제 수정
-        screens: { xs: '360px', sm: '640px', md: '768px', lg: '1024px', xl: '1280px', '2xl': '1536px' },
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
-            jp: ['Noto Sans JP', 'sans-serif'],
-          },
-          colors: {
-            indigojp: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#4f46e5',
-              600: '#3730a3',
-              700: '#312e81',
-              900: '#1e1b4b',
-            },
-            sakura: {
-              500: '#e11d48',
-              600: '#be123c',
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-    }
-    body {
-      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .font-jp {
-      font-family: 'Noto Sans JP', sans-serif;
-    }
-    /* Custom scrollbar hiding for horizontal tab bars */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* Card flip transition */
-    .perspective-1000 {
-      perspective: 1000px;
-    }
-    .preserve-3d {
-      transform-style: preserve-3d;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .backface-hidden {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .rotate-y-180 {
-      transform: rotateY(180deg);
-    }
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      70% { transform: scale(1.15); opacity: 0; }
-      100% { transform: scale(1.15); opacity: 0; }
-    }
-    .speaking-pulse::after {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 9999px;
-      border: 2px solid #4f46e5;
-      animation: pulseRing 1.2s infinite;
-    }
-  </style>
+  <link rel="preload" href="assets/fonts/noto-sans-cjk-jp-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/app.css" />
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
@@ -1239,17 +1161,22 @@
     /* ==========================================================================
        3. WEB SPEECH API (ja-JP TTS ENGINE FOR iOS SAFARI & DESKTOP)
        ========================================================================== */
-    let jaVoice = null;
+    let jaVoices = [];
     let speechToken = 0;
     let activeUtterance = null; // 참조를 유지해야 Chrome에서 onend가 누락되지 않음
+    let offlineVoiceWarned = false;
+    const PREFERRED_VOICE = /Kyoko|O-Ren|Otoya|Google|Nanami|Haruka|Ayumi|Ichiro/i;
 
     function initVoices() {
       if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices();
       const isJa = v => v.lang && v.lang.replace('_', '-').toLowerCase().startsWith('ja');
-      jaVoice = voices.find(v => isJa(v) && /Kyoko|O-Ren|Otoya|Google|Nanami|Haruka/i.test(v.name))
-             || voices.find(isJa)
-             || null;
+      jaVoices = window.speechSynthesis.getVoices().filter(isJa);
+    }
+
+    // 온라인이면 품질 좋은 음성(일부는 서버 음성), 오프라인이면 기기에 내장된 음성만 사용
+    function pickJaVoice(localOnly = navigator.onLine === false) {
+      const pool = localOnly ? jaVoices.filter(v => v.localService) : jaVoices;
+      return pool.find(v => PREFERRED_VOICE.test(v.name)) || pool[0] || null;
     }
 
     if ('speechSynthesis' in window) {
@@ -1268,7 +1195,7 @@
         .trim();
     }
 
-    function speakJP(text, customRate = null, onEndCallback = null) {
+    function speakJP(text, customRate = null, onEndCallback = null, forceLocal = false) {
       if (!('speechSynthesis' in window)) {
         showToast('이 브라우저는 음성 합성을 지원하지 않습니다.');
         return;
@@ -1280,13 +1207,27 @@
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(clean);
         utter.lang = 'ja-JP';
-        if (jaVoice) utter.voice = jaVoice;
+        const localOnly = forceLocal || navigator.onLine === false;
+        const voice = pickJaVoice(localOnly);
+        if (voice) utter.voice = voice;
+        if (localOnly && !voice && jaVoices.length && !offlineVoiceWarned) {
+          offlineVoiceWarned = true;
+          showToast('이 기기에는 오프라인용 일본어 음성이 없어요. 기기 설정에서 일본어 음성을 내려받아 주세요.');
+        }
         utter.rate = customRate !== null ? customRate : appState.speechRate;
         utter.pitch = 1.0;
         // cancel() 후 이전 발화의 onend가 늦게 불리는 브라우저(Safari 등)가 있어, 최신 발화일 때만 콜백 실행
         const done = () => { if (token === speechToken && onEndCallback) onEndCallback(); };
         utter.onend = done;
-        utter.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') done(); };
+        utter.onerror = (e) => {
+          if (e.error === 'interrupted' || e.error === 'canceled') return;
+          // 서버 음성(예: Chrome의 Google 음성)이 네트워크 문제로 실패하면 기기 내장 음성으로 한 번 재시도
+          if (!forceLocal && token === speechToken && voice && !voice.localService) {
+            speakJP(text, customRate, onEndCallback, true);
+            return;
+          }
+          done();
+        };
         activeUtterance = utter;
         window.speechSynthesis.speak(utter);
       } catch (e) {
@@ -2346,6 +2287,25 @@
       setInterval(refreshTimedState, 30 * 1000);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshTimedState(); });
     });
+
+    /* ==========================================================================
+       12. OFFLINE SUPPORT (SERVICE WORKER)
+       ========================================================================== */
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(err => console.warn('service worker registration failed', err));
+        navigator.serviceWorker.ready.then(() => {
+          try {
+            if (!localStorage.getItem('echodeck_offline_ready')) {
+              localStorage.setItem('echodeck_offline_ready', '1');
+              showToast('✓ 이제 인터넷 없이도 이 앱을 사용할 수 있어요.');
+            }
+          } catch (e) { /* storage unavailable */ }
+        });
+      });
+    }
+    window.addEventListener('offline', () => showToast('오프라인 모드 · 저장된 앱으로 계속 학습할 수 있어요.'));
+    window.addEventListener('online', () => showToast('다시 온라인에 연결되었습니다.'));
   </script>
 </body>
 </html>

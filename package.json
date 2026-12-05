@@ -1,0 +1,13 @@
+{
+  "name": "echodeck-jp",
+  "private": true,
+  "description": "EchoDeck JP — 일본어 기초 & 여행 회화 웹앱",
+  "scripts": {
+    "build:css": "tailwindcss -i src/app.css -o assets/app.css --minify",
+    "build:fonts": "python3 tools/subset_fonts.py",
+    "build": "npm run build:fonts && npm run build:css"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}
