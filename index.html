@@ -569,8 +569,6 @@
         </div>
         <input id="phraseSearch" oninput="renderPhraseList()" type="search" placeholder="상황, 한국어 뜻, 발음, 팁 검색..." class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-indigo-500 sm:w-56" />
       </div>
-        <input id="phraseSearch" oninput="renderPhraseList()" type="search" placeholder="상황, 한국어 뜻, 발음 검색..." class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs focus:outline-none focus:border-indigo-500 sm:w-56" />
-      </div>
 
       <!-- Phrase Cards List -->
       <div id="phraseListContainer" class="space-y-2.5">
@@ -640,6 +638,26 @@
         </button>
       </div>
       <textarea id="backupTextarea" rows="4" placeholder="백업 JSON 데이터가 여기에 표시됩니다. 복원 시 코드를 붙여넣고 복원 버튼을 누르세요." class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] font-mono focus:outline-none"></textarea>
+    </div>
+  </div>
+
+  <!-- Kana Speed Quiz Modal -->
+  <div id="kanaQuizModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-extrabold text-slate-900 dark:text-white">문자 스피드 읽기 퀴즈</span>
+          <span class="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold">점수: <span id="kqScore">0</span></span>
+        </div>
+        <button onclick="closeKanaQuiz()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+      <div class="py-4 text-center rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
+        <div id="kqChar" class="font-jp text-6xl font-black text-indigo-600 dark:text-indigo-400">あ</div>
+        <button onclick="speakJP(currentKanaQuiz && currentKanaQuiz.char)" class="mt-2 px-3 py-1 rounded-full bg-white dark:bg-slate-700 text-xs font-bold shadow-sm">🔊 다시 듣기</button>
+      </div>
+      <div id="kqOptions" class="grid grid-cols-2 gap-2"></div>
+      <div id="kqFeedback" class="text-center text-xs font-bold min-h-[18px]"></div>
+      <button onclick="nextKanaQuiz()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">다음 문제 →</button>
     </div>
   </div>
 
@@ -989,45 +1007,6 @@
       { id: 'p098', cat: 'emergency', catLabel: '긴급·도움', jp: 'おなかが いたいです。いちょうやくを ください。', pron: '오나카가 이타이데스. 이쵸-야쿠오 쿠다사이', ko: '배가 아픕니다. 위장약 주세요.', tip: '감기약은 かぜぐすり(카제구스리), 반창고는 ばんそうこう(반소-코-)입니다.' },
       { id: 'p099', cat: 'emergency', catLabel: '긴급·도움', jp: 'ねつが あります。', pron: '네츠가 아리마스', ko: '열이 납니다.', tip: '기침이 날 때는 せきが でます(세키가 데마스)라고 합니다.' },
       { id: 'p100', cat: 'emergency', catLabel: '긴급·도움', jp: 'かんこくごが はなせる スタッフは いますか。', pron: '칸코쿠고가 하나세루 스탓후와 이마스카', ko: '한국어를 할 수 있는 직원이 있습니까?', tip: '공항, 백화점, 대형 호텔, 종합병원 안내 데스크에서 유용한 표현입니다.' }
-    ];
-
-    const TRAVEL_PHRASES = [
-      // Greeting
-      { id: 'p1', cat: 'greeting', catLabel: '기초 인사', jp: 'おはようございます。', pron: '오하요- 고자이마스', ko: '안녕하세요. (아침 인사)' },
-      { id: 'p2', cat: 'greeting', catLabel: '기초 인사', jp: 'ありがとうございます。', pron: '아리가토- 고자이마스', ko: '감사합니다.' },
-      { id: 'p3', cat: 'greeting', catLabel: '기초 인사', jp: 'すみません、えきは どこですか。', pron: '스미마셍, 에키와 도코데스카', ko: '실례합니다, 역은 어디입니까?' },
-      { id: 'p4', cat: 'greeting', catLabel: '기초 인사', jp: 'はじめまして。かんこくから きました。', pron: '하지메마시테. 칸코쿠카라 키마시타', ko: '처음 뵙겠습니다. 한국에서 왔습니다.' },
-
-      // Airport & Transport
-      { id: 'p5', cat: 'airport', catLabel: '공항·교통', jp: 'かんこうで きました。みっかかん たいざいします。', pron: '칸코-데 키마시타. 밋카칸 타이자이시마스', ko: '관광하러 왔습니다. 3일간 체류합니다.' },
-      { id: 'p6', cat: 'airport', catLabel: '공항·교통', jp: 'とうきょうまで いちまい おねがいします。', pron: '토-쿄-마데 이치마이 오네가이시마스', ko: '도쿄까지 1장 부탁합니다.' },
-      { id: 'p7', cat: 'airport', catLabel: '공항·교통', jp: 'この でんしゃは しんじゅくに いきますか。', pron: '코노 덴샤와 신주쿠니 이키마스카', ko: '이 전철은 신주쿠에 갑니까?' },
-      { id: 'p8', cat: 'airport', catLabel: '공항·교통', jp: 'つぎの でんしゃは なんじに でますか。', pron: '츠기노 덴샤와 난지니 데마스카', ko: '다음 전철은 몇 시에 출발합니까?' },
-      { id: 'p9', cat: 'airport', catLabel: '공항·교통', jp: 'なんばんせんですか。', pron: '난반센데스카', ko: '몇 번 승강장입니까?' },
-      { id: 'p10', cat: 'airport', catLabel: '공항·교통', jp: 'チャージ おねがいします。', pron: '챠-지 오네가이시마스', ko: '교통카드 충전 부탁합니다.' },
-
-      // Restaurant
-      { id: 'p11', cat: 'restaurant', catLabel: '식당·카페', jp: 'ふたりです。よやく していません。', pron: '후타리데스. 요야쿠 시테이마셍', ko: '2명입니다. 예약하지 않았습니다.' },
-      { id: 'p12', cat: 'restaurant', catLabel: '식당·카페', jp: 'あしたの よる しちじに よにんで よやく できますか。', pron: '아시타노 요루 시치지니 요닌데 요야쿠 데키마스카', ko: '내일 저녁 7시에 4명으로 예약할 수 있습니까?' },
-      { id: 'p13', cat: 'restaurant', catLabel: '식당·카페', jp: 'かんこくごの メニューは ありますか。', pron: '칸코쿠고노 메뉴-와 아리마스카', ko: '한국어 메뉴판 있습니까?' },
-      { id: 'p14', cat: 'restaurant', catLabel: '식당·카페', jp: 'おすすめは なんですか。', pron: '오스스메와 난데스카', ko: '추천 메뉴는 무엇입니까?' },
-      { id: 'p15', cat: 'restaurant', catLabel: '식당·카페', jp: 'これと これを ひとつずつ ください。', pron: '코레토 코레오 히토츠즈츠 쿠다사이', ko: '이것과 이것을 하나씩 주세요.' },
-      { id: 'p16', cat: 'restaurant', catLabel: '식당·카페', jp: 'パクチー ぬきで おねがいします。', pron: '파쿠치- 누키데 오네가이시마스', ko: '고수 빼고 부탁합니다.' },
-      { id: 'p17', cat: 'restaurant', catLabel: '식당·카페', jp: 'もちかえり できますか。', pron: '모치카에리 데키마스카', ko: '포장(테이크아웃) 됩니까?' },
-      { id: 'p18', cat: 'restaurant', catLabel: '식당·카페', jp: 'おかいけい おねがいします。べつべつで。', pron: '오카이케- 오네가이시마스. 베츠베츠데', ko: '계산 부탁합니다. 따로 계산해 주세요.' },
-
-      // Shopping
-      { id: 'p19', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'これ、ぜいこみで いくらですか。', pron: '코레, 제이코미데 이쿠라데스카', ko: '이거 세금 포함해서 얼마입니까?' },
-      { id: 'p20', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'さんぜん はっぴゃくえんに なります。', pron: '산젠 핫퍄쿠엔니 나리마스', ko: '3,800엔입니다. (점원 가격 안내 듣기)' },
-      { id: 'p21', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'もう すこし おおきい サイズは ありますか。', pron: '모- 스코시 오-키- 사이즈와 아리마스카', ko: '조금 더 큰 사이즈는 있습니까?' },
-      { id: 'p22', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'めんぜい できますか。', pron: '멘제- 데키마스카', ko: '면세(Tax-free) 됩니까?' },
-      { id: 'p23', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'ふくろ、おねがいします。レシート ください。', pron: '후쿠로, 오네가이시마스. 레시-토 쿠다사이', ko: '봉투 부탁합니다. 영수증 주세요.' },
-
-      // Hotel
-      { id: 'p24', cat: 'hotel', catLabel: '호텔·숙소', jp: 'チェックイン おねがいします。', pron: '쳇쿠인 오네가이시마스', ko: '체크인 부탁합니다.' },
-      { id: 'p25', cat: 'hotel', catLabel: '호텔·숙소', jp: 'にもつを あずかって もらえますか。', pron: '니모츠오 아즈캇테 모라에마스카', ko: '짐을 맡아 주실 수 있습니까?' },
-      { id: 'p26', cat: 'hotel', catLabel: '호텔·숙소', jp: 'ちょうしょくは なんじから なんじまでですか。', pron: '쵸-쇼쿠와 난지카라 난지마데데스카', ko: '조식은 몇 시부터 몇 시까지입니까?' },
-      { id: 'p27', cat: 'hotel', catLabel: '호텔·숙소', jp: 'チェックアウトは あさの じゅういちじまでです。', pron: '쳇쿠아우토와 아사노 쥬-이치지마데데스', ko: '체크아웃은 오전 11시까지입니다.' }
     ];
 
     const DEFAULT_SRS_DECK = [
