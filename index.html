@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>EchoDeck JP · 일본어 기초 & 여행 회화 마스터</title>
+  <meta name="description" content="히라가나·가타카나, 숫자·날짜·시간, 기초 문법, 여행 회화 쉐도잉과 SRS 복습" />
+  <meta name="theme-color" content="#E4007F" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="EchoDeck" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,6 +22,8 @@
     tailwind.config = {
       darkMode: 'class',
       theme: {
+        // xs 브레이크포인트가 정의되지 않아 헤더의 스트릭 배지(hidden xs:flex)가 항상 숨겨져 있던 문제 수정
+        screens: { xs: '360px', sm: '640px', md: '768px', lg: '1024px', xl: '1280px', '2xl': '1536px' },
         extend: {
           fontFamily: {
             sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
@@ -89,13 +101,13 @@
   <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-slate-800 text-white flex items-center justify-center font-jp font-black text-lg shadow-sm">
+        <div class="w-9 h-9 rounded-xl bg-[#E4007F] text-white flex items-center justify-center font-jp font-black text-lg shadow-sm">
           あ
         </div>
         <div>
           <div class="flex items-center gap-1.5">
-            <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">EchoDeck <span class="text-indigo-600 dark:text-indigo-400">JP</span></h1>
-            <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">PRO</span>
+            <h1 class="whitespace-nowrap font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">EchoDeck <span class="text-indigo-600 dark:text-indigo-400">JP</span></h1>
+            <span class="hidden sm:inline text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">PRO</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">일본어 문자 · 숫자/시간 · 기초 문법 · 여행 회화 쉐도잉</p>
         </div>
@@ -109,7 +121,7 @@
         </button>
 
         <!-- Mastery Badge -->
-        <div class="hidden xs:flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/50 text-amber-700 dark:text-amber-300 text-xs font-bold">
+        <div class="hidden xs:flex items-center gap-1 whitespace-nowrap px-2 sm:px-2.5 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/50 text-amber-700 dark:text-amber-300 text-xs font-bold">
           <span>🔥</span>
           <span id="streakCount">1일</span>
         </div>
@@ -149,7 +161,7 @@
       </button>
       <button data-tab="srs" onclick="switchTab('srs')" class="nav-tab flex-shrink-0 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition flex items-center gap-1.5">
         <span>5. SRS 복습</span>
-        <span id="dueBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-rose-500 text-white">0</span>
+        <span id="dueBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white">0</span>
       </button>
     </nav>
   </header>
@@ -197,7 +209,7 @@
         <div class="flex flex-wrap gap-1.5">
           <button data-kcat="basic" onclick="setKanaCategory('basic')" class="kcat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">청음 (46자)</button>
           <button data-kcat="dakuten" onclick="setKanaCategory('dakuten')" class="kcat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">탁음·반탁음</button>
-          <button data-kcat="yoon" onclick="setKanaCategory('yoon')" class="kcat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">요음 (ゃゅょ)</button>
+          <button data-kcat="yoon" onclick="setKanaCategory('yoon')" class="kcat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">요음 (33자)</button>
           <button data-kcat="special" onclick="setKanaCategory('special')" class="kcat-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">특수박자·외래어규칙</button>
         </div>
       </div>
@@ -449,14 +461,15 @@
           </div>
           <div class="space-y-2 text-xs">
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-              <div class="font-bold text-slate-800 dark:text-white">① い형용사 (`~い`로 끝남)</div>
+              <div class="font-bold text-slate-800 dark:text-white">① い형용사 (~い로 끝나며, 부정은 い→くない)</div>
               <div class="mt-1 flex flex-wrap gap-2">
                 <button onclick="speakJP('おいしいです')" class="px-2 py-1 rounded bg-white dark:bg-slate-700 font-jp">おいしいです (맛있어요)</button>
                 <button onclick="speakJP('おいしくないです')" class="px-2 py-1 rounded bg-white dark:bg-slate-700 font-jp text-rose-600 dark:text-rose-400">おいしくないです (맛없어요)</button>
               </div>
             </div>
             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-              <div class="font-bold text-slate-800 dark:text-white">② な형용사 (`~い` 이외로 끝남 · 명사 수식 시 な)</div>
+              <div class="font-bold text-slate-800 dark:text-white">② な형용사 (명사 수식 시 な · 부정은 ~じゃないです)</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">주의: ゆうめい·きれい처럼 い로 끝나도 な형용사인 단어가 있습니다.</div>
               <div class="mt-1 flex flex-wrap gap-2">
                 <button onclick="speakJP('ゆうめいです')" class="px-2 py-1 rounded bg-white dark:bg-slate-700 font-jp">ゆうめいです (유명해요)</button>
                 <button onclick="speakJP('しずかな まち')" class="px-2 py-1 rounded bg-white dark:bg-slate-700 font-jp text-indigo-600 dark:text-indigo-400">しずかな まち (조용한 마을)</button>
@@ -587,7 +600,7 @@
           <div id="srsDueStat" class="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400 mt-0.5">0</div>
         </div>
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 text-center">
-          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">장기 기억 완료</div>
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">장기 기억 (7일+)</div>
           <div id="srsMasteredStat" class="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">0</div>
         </div>
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 text-center">
@@ -620,7 +633,7 @@
   </main>
 
   <!-- Backup & Sync Modal -->
-  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="backupModal" onclick="if (event.target === this) closeBackupModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900 dark:text-white">학습 진도 백업 & 복원</h3>
@@ -637,12 +650,21 @@
           붙여넣어 복원하기
         </button>
       </div>
+      <div class="flex gap-2">
+        <button onclick="downloadProgressFile()" class="flex-1 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800">
+          파일로 저장 (.json)
+        </button>
+        <label class="flex-1 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800 text-center cursor-pointer">
+          파일에서 복원
+          <input type="file" accept="application/json,.json" class="hidden" onchange="loadProgressFile(this)" />
+        </label>
+      </div>
       <textarea id="backupTextarea" rows="4" placeholder="백업 JSON 데이터가 여기에 표시됩니다. 복원 시 코드를 붙여넣고 복원 버튼을 누르세요." class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] font-mono focus:outline-none"></textarea>
     </div>
   </div>
 
   <!-- Kana Speed Quiz Modal -->
-  <div id="kanaQuizModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="kanaQuizModal" onclick="if (event.target === this) closeKanaQuiz()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 border border-slate-200 dark:border-slate-800 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -653,7 +675,12 @@
       </div>
       <div class="py-4 text-center rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
         <div id="kqChar" class="font-jp text-6xl font-black text-indigo-600 dark:text-indigo-400">あ</div>
-        <button onclick="speakJP(currentKanaQuiz && currentKanaQuiz.char)" class="mt-2 px-3 py-1 rounded-full bg-white dark:bg-slate-700 text-xs font-bold shadow-sm">🔊 다시 듣기</button>
+        <button onclick="speakJP(currentKanaQuiz && currentKanaQuiz.char)" class="mt-2 px-3 py-1 rounded-full bg-white dark:bg-slate-700 text-xs font-bold shadow-sm">🔊 힌트: 소리 듣기</button>
+        <div class="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-bold">
+          <button data-kqpool="basic" onclick="setKanaQuizPool('basic')" class="kq-pool-btn px-2 py-0.5 rounded"></button>
+          <button data-kqpool="all" onclick="setKanaQuizPool('all')" class="kq-pool-btn px-2 py-0.5 rounded"></button>
+          <button data-kqpool="weak" onclick="setKanaQuizPool('weak')" class="kq-pool-btn px-2 py-0.5 rounded"></button>
+        </div>
       </div>
       <div id="kqOptions" class="grid grid-cols-2 gap-2"></div>
       <div id="kqFeedback" class="text-center text-xs font-bold min-h-[18px]"></div>
@@ -678,7 +705,7 @@
         { h: 'き', k: 'キ', ko: '키/기', ro: 'ki', tip: '가로획이 2줄입니다. 1줄인 さ(사)와 구별하세요.', ex: 'きって (킷테 · 우표)' },
         { h: 'く', k: 'ク', ko: '쿠/구', ro: 'ku', tip: '가타카나 ク는 위가 막혀 있어 ケ(케)와 구별됩니다.', ex: 'くつ (쿠츠 · 신발)' },
         { h: 'け', k: 'ケ', ko: '케/게', ro: 'ke', tip: '가타카나 ケ는 윗부분이 열려 있습니다.', ex: 'ケーキ (케-키 · 케이크)' },
-        { h: 'こ', k: 'コ', ko: '코/고', ro: 'ko', tip: '단어 중간에서는 예사소리(고)처럼 발음됩니다.', ex: 'ここ (코고 · 여기)' }
+        { h: 'こ', k: 'コ', ko: '코/고', ro: 'ko', tip: '단어 중간에서는 예사소리(고)처럼 발음됩니다.', ex: 'ここ (코코 · 여기)' }
       ]},
       { row: 'さ행', cells: [
         { h: 'さ', k: 'サ', ko: '사', ro: 'sa', tip: '가로획이 1줄입니다. 2줄인 き(키)와 구별하세요.', ex: 'さかな (사카나 · 생선)' },
@@ -718,9 +745,9 @@
       { row: 'や행', cells: [
         { h: 'や', k: 'ヤ', ko: '야', ro: 'ya', tip: '작게 쓰면(ゃ) 앞 글자와 합쳐져 요음이 됩니다.', ex: 'やさい (야사이 · 채소)' },
         null,
-        { h: 'ゆ', k: 'ユ', ko: '유', ro: 'yu', tip: '온천(おゆ) 표시에서 자주 볼 수 있는 글자입니다.', ex: 'ゆうめい (유-메- · 유명함)' },
+        { h: 'ゆ', k: 'ユ', ko: '유', ro: 'yu', tip: '온천 입구 천(노렌)에 크게 쓰인 ゆ(湯, 뜨거운 물)로 자주 봅니다.', ex: 'ゆうめい (유-메- · 유명함)' },
         null,
-        { h: 'よ', k: 'ヨ', ko: '요', ro: 'yo', tip: '요약(よやく) 등 자주 쓰이는 글자입니다.', ex: 'よやく (요야쿠 · 예약)' }
+        { h: 'よ', k: 'ヨ', ko: '요', ro: 'yo', tip: '예약(よやく)·요리(りょうり) 등에 자주 쓰이는 글자입니다.', ex: 'よやく (요야쿠 · 예약)' }
       ]},
       { row: 'ら행', cells: [
         { h: 'ら', k: 'ラ', ko: '라', ro: 'ra', tip: '일본어 R발음은 혀끝을 잇몸에 가볍게 튕겨 냅니다.', ex: 'ラーメン (라-멘 · 라멘)' },
@@ -777,27 +804,57 @@
     ];
 
     const KANA_YOON_ROWS = [
-      { row: 'きゃ・ぎゃ', cells: [
+      { row: 'き+ゃゅょ', cells: [
         { h: 'きゃ', k: 'キャ', ko: '캬', ro: 'kya', tip: '작은 ゃ를 붙여 1박자로 빠르게 발음합니다.', ex: 'おきゃくさま (오캬쿠사마 · 손님)' },
         { h: 'きゅ', k: 'キュ', ko: '큐', ro: 'kyu', tip: '숫자 9(きゅう)에 쓰입니다.', ex: 'きゅう (큐- · 9)' },
         { h: 'きょ', k: 'キョ', ko: '쿄', ro: 'kyo', tip: 'きよ(키요, 2박자)와 달리 1박자입니다.', ex: 'きょうと (쿄-토 · 교토)' }
       ]},
-      { row: 'しゃ・じゃ', cells: [
+      { row: 'ぎ+ゃゅょ', cells: [
+        { h: 'ぎゃ', k: 'ギャ', ko: '갸', ro: 'gya', tip: 'きゃ에 탁점이 붙은 유성음입니다.', ex: 'ぎゃく (갸쿠 · 반대)' },
+        { h: 'ぎゅ', k: 'ギュ', ko: '규', ro: 'gyu', tip: '소고기·우유 등 식당에서 자주 봅니다.', ex: 'ぎゅうどん (규-동 · 소고기덮밥)' },
+        { h: 'ぎょ', k: 'ギョ', ko: '교', ro: 'gyo', tip: '만두(ぎょうざ)의 첫 글자입니다.', ex: 'ぎょうざ (교-자 · 군만두)' }
+      ]},
+      { row: 'し+ゃゅょ', cells: [
         { h: 'しゃ', k: 'シャ', ko: '샤', ro: 'sha', tip: '전철(でんしゃ)에 쓰입니다.', ex: 'しゃしん (샤신 · 사진)' },
-        { h: 'しゅ', k: 'シュ', ko: '슈', ro: 'shu', tip: '신주쿠(しんじゅく) 등 지명에 많습니다.', ex: 'しゅくだい (슈쿠다이 · 숙제)' },
+        { h: 'しゅ', k: 'シュ', ko: '슈', ro: 'shu', tip: '1주일(いっしゅうかん) 등에 쓰입니다.', ex: 'しゅくだい (슈쿠다이 · 숙제)' },
         { h: 'しょ', k: 'ショ', ko: '쇼', ro: 'sho', tip: '조식(ちょうしょく)에 쓰입니다.', ex: 'しょくじ (쇼쿠지 · 식사)' }
       ]},
-      { row: 'ちゃ・にゃ', cells: [
+      { row: 'じ+ゃゅょ', cells: [
+        { h: 'じゃ', k: 'ジャ', ko: '쟈', ro: 'ja', tip: '"~じゃ ありません(~이 아닙니다)"에 쓰입니다.', ex: 'じゃあね (쟈-네 · 잘 가)' },
+        { h: 'じゅ', k: 'ジュ', ko: '쥬', ro: 'ju', tip: '숫자 10(じゅう)에 쓰입니다.', ex: 'ジュース (쥬-스 · 주스)' },
+        { h: 'じょ', k: 'ジョ', ko: '죠', ro: 'jo', tip: '칭찬 표현 じょうず(능숙함)에 쓰입니다.', ex: 'じょうず (죠-즈 · 능숙함)' }
+      ]},
+      { row: 'ち+ゃゅょ', cells: [
         { h: 'ちゃ', k: 'チャ', ko: '챠', ro: 'cha', tip: '녹차(おちゃ)에 쓰입니다.', ex: 'おちゃ (오챠 · 차)' },
         { h: 'ちゅ', k: 'チュ', ko: '츄', ro: 'chu', tip: '주문(ちゅうもん)에 쓰입니다.', ex: 'ちゅうもん (츄-몬 · 주문)' },
         { h: 'ちょ', k: 'チョ', ko: '쵸', ro: 'cho', tip: '조식(ちょうしょく), 잠깐(ちょっと)에 쓰입니다.', ex: 'ちょっと (춋토 · 잠깐)' }
       ]},
-      { row: 'ひゃ・びゃ・ぴゃ', cells: [
-        { h: 'ひゃ', k: 'ヒャ', ko: '햐', ro: 'hya', tip: '100(ひゃく)에 쓰이는 필수 요음입니다.', ex: 'ひゃく (햐쿠 · 100)' },
-        { h: 'びゃ', k: 'ビャ', ko: '뱌', ro: 'bya', tip: '300(さんびゃく)에 쓰입니다.', ex: 'さんびゃく (삼뱌쿠 · 300)' },
-        { h: 'ぴゃ', k: 'ピャ', ko: '퍄', ro: 'pya', tip: '600(ろっぴゃく), 800(はっぴゃく)에 쓰입니다.', ex: 'ろっぴゃく (롯퍄쿠 · 600)' }
+      { row: 'に+ゃゅょ', cells: [
+        { h: 'にゃ', k: 'ニャ', ko: '냐', ro: 'nya', tip: '고양이 울음소리(にゃー)로 익숙한 소리입니다.', ex: 'こんにゃく (콘냐쿠 · 곤약)' },
+        { h: 'にゅ', k: 'ニュ', ko: '뉴', ro: 'nyu', tip: '우유(ぎゅうにゅう), 입구(にゅうぐち)에 쓰입니다.', ex: 'ぎゅうにゅう (규-뉴- · 우유)' },
+        { h: 'にょ', k: 'ニョ', ko: '뇨', ro: 'nyo', tip: '자주 쓰이진 않지만 외래어에서 볼 수 있습니다.', ex: 'ニョッキ (뇻키 · 뇨끼)' }
       ]},
-      { row: 'みゃ・りゃ', cells: [
+      { row: 'ひ+ゃゅょ', cells: [
+        { h: 'ひゃ', k: 'ヒャ', ko: '햐', ro: 'hya', tip: '100(ひゃく)에 쓰이는 필수 요음입니다.', ex: 'ひゃく (햐쿠 · 100)' },
+        { h: 'ひゅ', k: 'ヒュ', ko: '휴', ro: 'hyu', tip: '주로 외래어에 쓰입니다.', ex: 'ヒューマン (휴-만 · 휴먼)' },
+        { h: 'ひょ', k: 'ヒョ', ko: '효', ro: 'hyo', tip: '시각표(じこくひょう), 표정(ひょうじょう)에 쓰입니다.', ex: 'じこくひょう (지코쿠효- · 시각표)' }
+      ]},
+      { row: 'び+ゃゅょ', cells: [
+        { h: 'びゃ', k: 'ビャ', ko: '뱌', ro: 'bya', tip: '300(さんびゃく)에 쓰입니다.', ex: 'さんびゃく (삼뱌쿠 · 300)' },
+        { h: 'びゅ', k: 'ビュ', ko: '뷰', ro: 'byu', tip: '뷔페·리뷰 등 외래어에 쓰입니다.', ex: 'ビュッフェ (븃페 · 뷔페)' },
+        { h: 'びょ', k: 'ビョ', ko: '뵤', ro: 'byo', tip: 'びよういん(미용실)과 びょういん(병원)을 구별하세요!', ex: 'びょういん (뵤-인 · 병원)' }
+      ]},
+      { row: 'ぴ+ゃゅょ', cells: [
+        { h: 'ぴゃ', k: 'ピャ', ko: '퍄', ro: 'pya', tip: '600(ろっぴゃく), 800(はっぴゃく)에 쓰입니다.', ex: 'ろっぴゃく (롯퍄쿠 · 600)' },
+        { h: 'ぴゅ', k: 'ピュ', ko: '퓨', ro: 'pyu', tip: '컴퓨터 등 외래어에 쓰입니다.', ex: 'コンピューター (콤퓨-타- · 컴퓨터)' },
+        { h: 'ぴょ', k: 'ピョ', ko: '표', ro: 'pyo', tip: '발표(はっぴょう) 등에 쓰입니다.', ex: 'はっぴょう (핫표- · 발표)' }
+      ]},
+      { row: 'み+ゃゅょ', cells: [
+        { h: 'みゃ', k: 'ミャ', ko: '먀', ro: 'mya', tip: '맥박(みゃく) 등 드물게 쓰입니다.', ex: 'みゃく (먀쿠 · 맥박)' },
+        { h: 'みゅ', k: 'ミュ', ko: '뮤', ro: 'myu', tip: '주로 외래어에 쓰입니다.', ex: 'ミュージカル (뮤-지카루 · 뮤지컬)' },
+        { h: 'みょ', k: 'ミョ', ko: '묘', ro: 'myo', tip: '성씨(みょうじ)를 물을 때 쓰입니다.', ex: 'みょうじ (묘-지 · 성씨)' }
+      ]},
+      { row: 'り+ゃゅょ', cells: [
         { h: 'りゃ', k: 'リャ', ko: '랴', ro: 'rya', tip: '생략(しょうりゃく) 등에 쓰입니다.', ex: 'りゃくご (랴쿠고 · 약어)' },
         { h: 'りゅ', k: 'リュ', ko: '류', ro: 'ryu', tip: '유학(りゅうがく)에 쓰입니다.', ex: 'りゅうがく (류-가쿠 · 유학)' },
         { h: 'りょ', k: 'リョ', ko: '료', ro: 'ryo', tip: '여행(りょこう)에 쓰이는 필수 요음입니다.', ex: 'りょこう (료코- · 여행)' }
@@ -918,7 +975,7 @@
       { id: 'p019', cat: 'airport', catLabel: '공항·교통', jp: 'のりかえは どこですか。', pron: '노리카에와 도코데스카', ko: '환승하는 곳은 어디입니까?', tip: '갈아타는 노선이나 출구를 찾을 때 씁니다.' },
       { id: 'p020', cat: 'airport', catLabel: '공항·교통', jp: 'ひがしぐちは どちらですか。', pron: '히가시구치와 도치라데스카', ko: '동쪽 출구는 어느 쪽입니까?', tip: '서쪽: にしぐち(니시구치), 남쪽: みなみぐち(미나미구치), 북쪽: きたぐち(키타구치).' },
       { id: 'p021', cat: 'airport', catLabel: '공항·교통', jp: 'きっぷを なくしました。', pron: '킷푸오 나쿠시마시타', ko: '표를 잃어버렸습니다.', tip: '개찰구 역무원에게 분실 사실을 알릴 때 씁니다.' },
-      { id: 'p022', cat: 'airport', catLabel: '공항·교통', jp: 'タクシーのりばは どこですか。', pron: '타쿠시-노리바와 도코데스카', ko: '택시 승강장은 어디입니까?', tip: '버스 승강장은 バスてい(바스테이) 또는 バスのりば라고 합니다.' },
+      { id: 'p022', cat: 'airport', catLabel: '공항·교통', jp: 'タクシーのりばは どこですか。', pron: '타쿠시-노리바와 도코데스카', ko: '택시 승강장은 어디입니까?', tip: '버스 승강장은 バスてい(바스테-) 또는 バスのりば라고 합니다.' },
       { id: 'p023', cat: 'airport', catLabel: '공항·교통', jp: 'この じゅうしょまで おねがいします。', pron: '코노 쥬-쇼마데 오네가이시마스', ko: '이 주소까지 부탁합니다.', tip: '택시 기사님께 구글맵이나 호텔 주소를 보여주며 말합니다.' },
       { id: 'p024', cat: 'airport', catLabel: '공항·교통', jp: 'ここで おろして ください。', pron: '코코데 오로시테 쿠다사이', ko: '여기서 내려 주세요.', tip: '목적지 근처에서 택시를 세울 때 쓰는 표현입니다.' },
       { id: 'p025', cat: 'airport', catLabel: '공항·교통', jp: 'コインロッカーは ありますか。', pron: '코인롯카-와 아리마스카', ko: '코인 로커(물품보관함)가 있습니까?', tip: '역 구내에서 캐리어를 보관할 때 유용합니다.' },
@@ -932,10 +989,10 @@
       { id: 'p031', cat: 'restaurant', catLabel: '식당·카페', jp: 'かんこくごの メニューは ありますか。', pron: '칸코쿠고노 메뉴-와 아리마스카', ko: '한국어 메뉴판 있습니까?', tip: '영어 메뉴판은 えいごの メニュー(에이고노 메뉴-)입니다.' },
       { id: 'p032', cat: 'restaurant', catLabel: '식당·카페', jp: 'おすすめは なんですか。', pron: '오스스메와 난데스카', ko: '추천 메뉴는 무엇입니까?', tip: '가게 대표 메뉴를 물어볼 때 가장 자연스러운 표현입니다.' },
       { id: 'p033', cat: 'restaurant', catLabel: '식당·카페', jp: 'これと これを ひとつずつ ください。', pron: '코레토 코레오 히토츠즈츠 쿠다사이', ko: '이것과 이것을 하나씩 주세요.', tip: '~ずつ는 "~씩"이라는 뜻으로 메뉴를 각 1개씩 시킬 때 유용합니다.' },
-      { id: 'p034', cat: 'restaurant', catLabel: '식당·카페', jp: 'パクチー ぬきで おねがいします。', pron: '파쿠치- 누키데 오네가이시마스', ko: '고수 빼고 부탁합니다.', tip: '싫어하는 재료 뒤에 "ぬきで(빼고)"만 붙이면 됩니다. (파: ネギ, 얼음: 氷)' },
+      { id: 'p034', cat: 'restaurant', catLabel: '식당·카페', jp: 'パクチー ぬきで おねがいします。', pron: '파쿠치- 누키데 오네가이시마스', ko: '고수 빼고 부탁합니다.', tip: '싫어하는 재료 뒤에 "ぬきで(빼고)"만 붙이면 됩니다. (파: ネギ(네기), 얼음: こおり(코-리))' },
       { id: 'p035', cat: 'restaurant', catLabel: '식당·카페', jp: 'おみずを もう ひとつ おねがいします。', pron: '오미즈오 모- 히토츠 오네가이시마스', ko: '물 하나 더 부탁합니다.', tip: '추가 주문 시 "もう ひとつ(하나 더)"를 활용하세요.' },
       { id: 'p036', cat: 'restaurant', catLabel: '식당·카페', jp: 'とりざらを ください。', pron: '토리자라오 쿠다사이', ko: '앞접시 좀 주세요.', tip: '음식을 나눠 먹을 때 앞접시(取り皿)를 요청하는 표현입니다.' },
-      { id: 'p037', cat: 'restaurant', catLabel: '식당·카페', jp: 'おはしを おとしました。あたらしいのを ください。', pron: '오하시와 오토시마시타. 아타라시이노오 쿠다사이', ko: '젓가락을 떨어뜨렸어요. 새 것으로 주세요.', tip: '숟가락은 スプーン(스푼), 포크는 フォーク(포-쿠)입니다.' },
+      { id: 'p037', cat: 'restaurant', catLabel: '식당·카페', jp: 'おはしを おとしました。あたらしいのを ください。', pron: '오하시오 오토시마시타. 아타라시이노오 쿠다사이', ko: '젓가락을 떨어뜨렸어요. 새 것으로 주세요.', tip: '숟가락은 スプーン(스푼), 포크는 フォーク(포-쿠)입니다.' },
       { id: 'p038', cat: 'restaurant', catLabel: '식당·카페', jp: 'なまビールを みっつ ください。', pron: '나마비-루오 밋츠 쿠다사이', ko: '생맥주 3잔 주세요.', tip: '이자카야 첫 주문 필수 표현! 잔 단위로 셀 때는 さんばい(삼바이)도 씁니다.' },
       { id: 'p039', cat: 'restaurant', catLabel: '식당·카페', jp: 'おとおしは なんですか。', pron: '오토-시와 난데스카', ko: '기본 안주(자릿세)는 무엇입니까?', tip: '일본 이자카야 특유의 유료 기본 안주(お通し)를 확인할 때 씁니다.' },
       { id: 'p040', cat: 'restaurant', catLabel: '식당·카페', jp: 'とても おいしかったです。ごちそうさまでした。', pron: '토테모 오이시캇타데스. 고치소-사마데시타', ko: '정말 맛있었습니다. 잘 먹었습니다.', tip: '식사를 마치고 나올 때 주방이나 점원에게 건네는 인사입니다.' },
@@ -953,7 +1010,7 @@
       { id: 'p050', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'ほかの いろは ありますか。', pron: '호카노 이로와 아리마스카', ko: '다른 색상은 있습니까?', tip: '검정: くろ(쿠로), 흰색: しろ(시로), 파랑: あお(아오), 빨강: あか(아카).' },
       { id: 'p051', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'もう すこし おおきい サイズは ありますか。', pron: '모- 스코시 오-키- 사이즈와 아리마스카', ko: '조금 더 큰 사이즈는 있습니까?', tip: '작은 사이즈는 ちいさい サイズ(치이사이 사이즈)입니다.' },
       { id: 'p052', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'しちゃく しても いいですか。', pron: '시챠쿠 시테모 이이데스카', ko: '입어 봐도 됩니까?', tip: '탈의실(しちゃくしつ)에서 옷을 입어볼 때 허락을 구하는 표현입니다.' },
-      { id: 'p053', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'あたらしい ざいこは ありますか。', pron: '아타라시이 자이코와 아리마스카', ko: '새 재고(진열 상품 말고 새것) 있습니까?', tip: '디스플레이 상품 외에 새 박스를 요청할 때 씁니다.' },
+      { id: 'p053', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'あたらしいのは ありますか。', pron: '아타라시이노와 아리마스카', ko: '새 재고(진열 상품 말고 새것) 있습니까?', tip: '디스플레이 상품 외에 새 박스를 요청할 때 씁니다.' },
       { id: 'p054', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'めんぜい できますか。', pron: '멘제- 데키마스카', ko: '면세(Tax-free) 됩니까?', tip: '면세 카운터는 めんぜいカウンター(멘제- 카운타-)라고 합니다.' },
       { id: 'p055', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'パスポートを おみせ ください。', pron: '파스포-토오 오미세 쿠다사이', ko: '여권을 보여 주세요. (점원 멘트)', tip: '면세 결제 시 반드시 실물 여권이 필요합니다.' },
       { id: 'p056', cat: 'shopping', catLabel: '쇼핑·편의점', jp: 'ふくろは いりません。だいじょうぶです。', pron: '후쿠로와 이리마셍. 다이죠-부데스', ko: '봉투는 필요 없습니다. 괜찮습니다.', tip: '일본 편의점·마트는 봉투가 유료이므로 점원이 반드시 "ふくろは ごりようですか"라고 묻습니다.' },
@@ -971,7 +1028,7 @@
       { id: 'p066', cat: 'hotel', catLabel: '호텔·숙소', jp: 'チェックインの まえに にもつを あずけられますか。', pron: '쳇쿠인노 마에니 니모츠오 아즈케라레마스카', ko: '체크인 전에 짐을 맡길 수 있습니까?', tip: '오전에 호텔에 먼저 도착해 캐리어를 맡길 때 필수 문장입니다.' },
       { id: 'p067', cat: 'hotel', catLabel: '호텔·숙소', jp: 'チェックアウトの あとも にもつを あずかって もらえますか。', pron: '쳇쿠아우토노 아토모 니모츠오 아즈캇테 모라에마스카', ko: '체크아웃 후에도 짐을 맡아 주실 수 있습니까?', tip: '귀국 날 마지막 일정 전에 짐을 맡길 때 씁니다.' },
       { id: 'p068', cat: 'hotel', catLabel: '호텔·숙소', jp: 'Wi-Fiの パスワードは なんですか。', pron: '와이파이노 파스와-도와 난데스카', ko: '와이파이 비밀번호는 무엇입니까?', tip: '객실 안내문이나 카드키 케이스에 적혀 있는 경우도 많습니다.' },
-      { id: 'p069', cat: 'hotel', catLabel: '호텔·숙소', jp: 'ちょうしょくは なんじから なんじまでですか。', pron: '쵸-쇼쿠와 난지카라 난지마데데스카', ko: '조식은 몇 시부터 몇 시까지입니까?', tip: '조식당 위치는 "かいじょうは どこですか(회장은 어디입니까?)"로 묻습니다.' },
+      { id: 'p069', cat: 'hotel', catLabel: '호텔·숙소', jp: 'ちょうしょくは なんじから なんじまでですか。', pron: '쵸-쇼쿠와 난지카라 난지마데데스카', ko: '조식은 몇 시부터 몇 시까지입니까?', tip: '조식당 위치는 "かいじょうは どこですか(조식 장소는 어디입니까?)"로 묻습니다.' },
       { id: 'p070', cat: 'hotel', catLabel: '호텔·숙소', jp: 'タオルを もう 2まい ください。', pron: '타오루오 모- 니마이 쿠다사이', ko: '수건 2장 더 주세요.', tip: '프런트 내선전화나 데스크에서 비품을 추가 요청할 때 씁니다.' },
       { id: 'p071', cat: 'hotel', catLabel: '호텔·숙소', jp: 'へやの そうじは いりません。', pron: '헤야노 소-지와 이리마셍', ko: '방 청소는 필요 없습니다.', tip: '연박 시 객실 청소를 생략하고 싶을 때 말합니다.' },
       { id: 'p072', cat: 'hotel', catLabel: '호텔·숙소', jp: 'エアコンが うごきません。', pron: '에아콘가 우고키마셍', ko: '에어컨이 작동하지 않습니다.', tip: '고장 신고 시 "[물건]が うごきません" 패턴을 씁니다. (おゆが でません = 뜨거운 물이 안 나옴)' },
@@ -989,12 +1046,12 @@
       { id: 'p082', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '7じは いっぱいですが、7じはんなら あいています。', pron: '시치지와 잇파이데스가, 시치지한나라 아이테이마스', ko: '7시는 꽉 찼지만, 7시 반이라면 비어 있습니다. (점원 답변)', tip: 'いっぱい(만석) vs あいています(빈자리 있음)를 꼭 기억하세요.' },
       { id: 'p083', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'いまから どのくらい まちますか。', pron: '이마카라 도노쿠라이 마치마스카', ko: '지금부터 얼마나 기다립니까?', tip: '웨이팅이 있는 맛집 앞에서 대기 시간을 물을 때 씁니다.' },
       { id: 'p084', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '20ぷんから 30ぷんぐらい まちます。', pron: '니쥽푼카라 산쥽푼구라이 마치마스', ko: '20분에서 30분 정도 기다립니다. (점원 답변)', tip: '~から ~まで/ぐらい(~부터 ~정도까지) 패턴으로 대기 시간을 안내합니다.' },
-      { id: 'p085', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'これ、ぜいこみで いくらですか。', pron: '코레, 제이코미데 이쿠라데스카', ko: '이거 세금 포함해서 얼마입니까?', tip: '세금 포함은 ぜいこみ(제이코미), 세금 별도는 ぜいべつ(제이베츠)입니다.' },
+      { id: 'p085', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'これ、ぜいこみで いくらですか。', pron: '코레, 제-코미데 이쿠라데스카', ko: '이거 세금 포함해서 얼마입니까?', tip: '세금 포함은 ぜいこみ(제-코미), 세금 별도는 ぜいぬき(제-누키)·ぜいべつ(제-베츠)입니다.' },
       { id: 'p086', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '3,800えんに なります。', pron: '산젠 핫퍄쿠엔니 나리마스', ko: '3,800엔입니다. (점원 계산 멘트)', tip: '3,000(산젠) + 800(핫퍄쿠) 불규칙 발음 조합! 점원은 항상 "~に なります"를 붙입니다.' },
       { id: 'p087', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'おかいけいは 12,500えんです。', pron: '오카이케-와 이치만 니센 고햐쿠엔데스', ko: '계산 금액은 12,500엔입니다.', tip: '10,000은 반드시 いちまん(이치만)이라고 읽습니다.' },
       { id: 'p088', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '10,000えんから おあずかりします。', pron: '이치만엔카라 오아즈카리시마스', ko: '10,000엔 받았습니다. (현금 결제 시 점원 멘트)', tip: '현금을 건넸을 때 점원이 금액을 복창하는 표준 멘트입니다.' },
       { id: 'p089', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: '2,450えんの おかえしです。', pron: '니센 욘햐쿠 고쥬-엔노 오카에시데스', ko: '2,450엔 거스름돈입니다. (점원 멘트)', tip: 'おかえし(거스름돈) 또는 おつり(잔돈)와 함께 금액을 말해 줍니다.' },
-      { id: 'p090', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'きょうから 2はく 3にちですね。', pron: '쿄-카라 니하쿠 밋카데스네', ko: '오늘부터 2박 3일이시죠? (호텔 프런트 확인)', tip: '1박: 잇파쿠, 2박: 니하쿠, 3박: 산파쿠, 4박: 욘하쿠.' },
+      { id: 'p090', cat: 'numtalk', catLabel: '숫자·시간·가격', jp: 'きょうから 2はく みっかですね。', pron: '쿄-카라 니하쿠 밋카데스네', ko: '오늘부터 2박 3일이시죠? (호텔 프런트 확인)', tip: '1박: 잇파쿠, 2박: 니하쿠, 3박: 삼파쿠, 4박: 욘파쿠. (박 = ~はく/ぱく 불규칙)' },
 
       // 7. 긴급 · 약국 · 분실 · 도움 요청 (10 phrases)
       { id: 'p091', cat: 'emergency', catLabel: '긴급·도움', jp: 'たすけて ください！', pron: '타스케테 쿠다사이', ko: '도와주세요!', tip: '위급 상황에서 주변에 큰 소리로 도움을 요청할 때 씁니다.' },
@@ -1017,7 +1074,7 @@
       { id: 's5', tag: '시간 불규칙', front: 'よじ / しちじ / くじ', pron: '요지 / 시치지 / 쿠지', back: '4시 / 7시 / 9시' },
       { id: 's6', tag: '여행·길찾기', front: 'すみません、えきは どこですか', pron: '스미마셍, 에키와 도코데스카', back: '실례합니다, 역은 어디입니까?' },
       { id: 's7', tag: '여행·식당', front: 'ふたりです。よやく していません', pron: '후타리데스. 요야쿠 시테이마셍', back: '2명입니다. 예약하지 않았습니다.' },
-      { id: 's8', tag: '여행·쇼핑', front: 'これ、ぜいこみで いくらですか', pron: '코레, 제이코미데 이쿠라데스카', back: '이거 세금 포함해서 얼마입니까?' },
+      { id: 's8', tag: '여행·쇼핑', front: 'これ、ぜいこみで いくらですか', pron: '코레, 제-코미데 이쿠라데스카', back: '이거 세금 포함해서 얼마입니까?' },
       { id: 's9', tag: '여행·호텔', front: 'にもつを あずかって もらえますか', pron: '니모츠오 아즈캇테 모라에마스카', back: '짐을 맡아 주실 수 있습니까?' },
       { id: 's10', tag: '가타카나 구별', front: 'シ (시) vs ツ (츠) / ン (응) vs ソ (소)', pron: '시 vs 츠 / 응 vs 소', back: 'シ·ン은 아래→위, ツ·ソ는 위→아래로 획을 긋는다' }
     ];
@@ -1027,14 +1084,42 @@
        ========================================================================== */
     const STORAGE_KEY = 'echodeck_jp_v1';
 
+    // 기기 시간대 기준 날짜. (toISOString()은 UTC라 한국에서는 오전 9시에 날짜가 바뀌던 문제 수정)
+    function localDateStr(d = new Date()) {
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${d.getFullYear()}-${m}-${day}`;
+    }
+    function daysBetween(a, b) {
+      return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
+    }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    const randInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
     let appState = {
       theme: 'light',
       speechRate: 1.0,
-      streak: 1,
-      lastStudyDate: new Date().toISOString().slice(0, 10),
-      masteredKana: [], // array of hiragana chars e.g. ['あ', 'い']
+      streak: 0,
+      lastStudyDate: null,
+      masteredKana: [], // 히라가나 키 e.g. ['あ', 'きゃ']
+      kanaMisses: {},   // { 'ぬ': 2 } 문자 퀴즈 오답 기록 (약점 집중 퀴즈용)
       srsDeck: []       // { id, tag, front, pron, back, interval, reps, ease, due }
     };
+
+    const KANA_BY_H = {};
+    [KANA_BASIC_ROWS, KANA_DAKUTEN_ROWS, KANA_YOON_ROWS].forEach(rows =>
+      rows.forEach(r => r.cells.forEach(c => { if (c) KANA_BY_H[c.h] = c; })));
+    const KANA_TOTAL = Object.keys(KANA_BY_H).length;
 
     let currentTab = 'kana';
     let kanaScript = 'hiragana'; // 'hiragana' | 'katakana'
@@ -1042,13 +1127,14 @@
     let selectedKanaItem = KANA_BASIC_ROWS[0].cells[0];
 
     let numSubTab = 'basic';
-    let currentChallengeIdx = 0;
+    let currentChallenge = null;
 
     let grammarDrillIdx = 0;
     let grammarScore = 0;
+    let grammarAnswered = false;
 
     let phraseCategory = 'all';
-    let currentShadowPhrase = TRAVEL_PHRASES[2];
+    let currentShadowPhrase = TRAVEL_PHRASES.find(p => p.id === 'p005') || TRAVEL_PHRASES[0];
     let showPron = true;
     let shadowLoop = false;
     let shadowLoopTimer = null;
@@ -1056,47 +1142,67 @@
     let srsDirection = 'jp-ko'; // 'jp-ko' | 'ko-jp'
     let srsCardFlipped = false;
     let currentSrsCard = null;
+
     let currentKanaQuiz = null;
     let kqScore = 0;
+    let kqAnswered = false;
+    let kqPool = 'basic'; // 'basic' | 'all' | 'weak'
+
+    function sanitizeState() {
+      if (!Array.isArray(appState.masteredKana)) appState.masteredKana = [];
+      appState.masteredKana = appState.masteredKana.filter(h => typeof h === 'string');
+      if (!appState.kanaMisses || typeof appState.kanaMisses !== 'object' || Array.isArray(appState.kanaMisses)) appState.kanaMisses = {};
+      if (!Array.isArray(appState.srsDeck)) appState.srsDeck = [];
+      appState.srsDeck = appState.srsDeck
+        .filter(c => c && typeof c.front === 'string' && typeof c.back === 'string')
+        .map(c => ({
+          id: String(c.id || ('card_' + Math.random().toString(36).slice(2))),
+          tag: String(c.tag || ''),
+          front: c.front,
+          pron: String(c.pron || ''),
+          back: c.back,
+          interval: Number(c.interval) || 0,
+          reps: Number(c.reps) || 0,
+          ease: Number(c.ease) || 2.5,
+          due: Number(c.due) || Date.now()
+        }));
+      if (![0.7, 1.0, 1.2].includes(appState.speechRate)) appState.speechRate = 1.0;
+      if (appState.theme !== 'dark') appState.theme = 'light';
+      appState.streak = Math.max(0, Number(appState.streak) || 0);
+    }
 
     function loadState() {
+      let hadSaved = false;
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          appState = { ...appState, ...parsed };
+          if (parsed && typeof parsed === 'object') {
+            appState = { ...appState, ...parsed };
+            hadSaved = true;
+          }
         }
       } catch (e) {
         console.warn('localStorage load failed', e);
       }
+      sanitizeState();
 
-      // Initialize SRS deck if empty
-      if (!appState.srsDeck || appState.srsDeck.length === 0) {
+      // 처음 방문이면 기기의 다크모드 설정을 따름
+      if (!hadSaved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        appState.theme = 'dark';
+      }
+
+      if (appState.srsDeck.length === 0) {
         const now = Date.now();
-        appState.srsDeck = DEFAULT_SRS_DECK.map(item => ({
-          ...item,
-          interval: 0,
-          reps: 0,
-          ease: 2.5,
-          due: now
-        }));
+        appState.srsDeck = DEFAULT_SRS_DECK.map(item => ({ ...item, interval: 0, reps: 0, ease: 2.5, due: now }));
       }
 
-      // Update daily streak
-      const today = new Date().toISOString().slice(0, 10);
-      if (appState.lastStudyDate !== today) {
-        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        appState.streak = (appState.lastStudyDate === yesterday) ? (appState.streak + 1) : 1;
-        appState.lastStudyDate = today;
+      // 연속 학습일: 이틀 이상 비면 끊긴 것으로 표시 (앱을 열기만 해서는 증가하지 않고, 실제 학습 시 증가)
+      if (appState.lastStudyDate && daysBetween(appState.lastStudyDate, localDateStr()) > 1) {
+        appState.streak = 0;
       }
 
-      // Apply theme
-      if (appState.theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-
+      document.documentElement.classList.toggle('dark', appState.theme === 'dark');
       saveState();
     }
 
@@ -1109,24 +1215,40 @@
       updateHeaderStats();
     }
 
+    // 퀴즈 응답·SRS 평가·쉐도잉 등 실제 학습 활동이 있을 때 호출
+    function markStudied() {
+      const today = localDateStr();
+      if (appState.lastStudyDate === today && appState.streak > 0) return;
+      const gap = appState.lastStudyDate ? daysBetween(appState.lastStudyDate, today) : null;
+      appState.streak = gap === 1 ? appState.streak + 1 : (gap === 0 ? Math.max(1, appState.streak) : 1);
+      appState.lastStudyDate = today;
+      saveState();
+    }
+
     function updateHeaderStats() {
       document.getElementById('speedBtn').textContent = appState.speechRate.toFixed(1) + 'x';
       document.getElementById('streakCount').textContent = appState.streak + '일';
-      document.getElementById('kanaMasteredCount').textContent = appState.masteredKana.length;
+      document.getElementById('kanaMasteredCount').textContent = appState.masteredKana.filter(h => KANA_BY_H[h]).length;
+      document.getElementById('kanaTotalCount').textContent = KANA_TOTAL;
       const dueCount = getDueCards().length;
-      document.getElementById('dueBadge').textContent = dueCount;
+      const badge = document.getElementById('dueBadge');
+      badge.textContent = dueCount;
+      badge.classList.toggle('hidden', dueCount === 0);
     }
 
     /* ==========================================================================
        3. WEB SPEECH API (ja-JP TTS ENGINE FOR iOS SAFARI & DESKTOP)
        ========================================================================== */
     let jaVoice = null;
+    let speechToken = 0;
+    let activeUtterance = null; // 참조를 유지해야 Chrome에서 onend가 누락되지 않음
 
     function initVoices() {
       if (!('speechSynthesis' in window)) return;
       const voices = window.speechSynthesis.getVoices();
-      jaVoice = voices.find(v => v.lang === 'ja-JP' && (v.name.includes('Kyoko') || v.name.includes('O-Ren') || v.name.includes('Google')))
-             || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ja'))
+      const isJa = v => v.lang && v.lang.replace('_', '-').toLowerCase().startsWith('ja');
+      jaVoice = voices.find(v => isJa(v) && /Kyoko|O-Ren|Otoya|Google|Nanami|Haruka/i.test(v.name))
+             || voices.find(isJa)
              || null;
     }
 
@@ -1135,21 +1257,37 @@
       window.speechSynthesis.onvoiceschanged = initVoices;
     }
 
+    // 화면용 표기(괄호 속 한국어, '/', '·', 'vs')를 읽지 않도록 정리
+    function normalizeForSpeech(text) {
+      return String(text || '')
+        .replace(/\([^)]*\)/g, ' ')
+        .replace(/\s*(?:\/|·|\bvs\b)\s*/g, '、')
+        .replace(/[가-힣]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .replace(/^[、\s]+|[、\s]+$/g, '')
+        .trim();
+    }
+
     function speakJP(text, customRate = null, onEndCallback = null) {
       if (!('speechSynthesis' in window)) {
         showToast('이 브라우저는 음성 합성을 지원하지 않습니다.');
         return;
       }
+      const clean = normalizeForSpeech(text);
+      if (!clean) return;
       try {
+        const token = ++speechToken;
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
+        const utter = new SpeechSynthesisUtterance(clean);
         utter.lang = 'ja-JP';
         if (jaVoice) utter.voice = jaVoice;
         utter.rate = customRate !== null ? customRate : appState.speechRate;
         utter.pitch = 1.0;
-        if (onEndCallback) {
-          utter.onend = onEndCallback;
-        }
+        // cancel() 후 이전 발화의 onend가 늦게 불리는 브라우저(Safari 등)가 있어, 최신 발화일 때만 콜백 실행
+        const done = () => { if (token === speechToken && onEndCallback) onEndCallback(); };
+        utter.onend = done;
+        utter.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') done(); };
+        activeUtterance = utter;
         window.speechSynthesis.speak(utter);
       } catch (e) {
         showToast('음성 재생 중 오류가 발생했습니다.');
@@ -1184,7 +1322,6 @@
        ========================================================================== */
     function switchTab(tabName) {
       currentTab = tabName;
-      // Stop shadowing loop if leaving phrases tab
       if (tabName !== 'phrases' && shadowLoop) {
         toggleShadowLoop();
       }
@@ -1200,6 +1337,7 @@
       });
 
       if (tabName === 'srs') renderSrsStage();
+      window.scrollTo({ top: 0 });
     }
 
     /* ==========================================================================
@@ -1228,9 +1366,12 @@
       renderKanaGrid();
     }
 
-    function selectKanaCell(item) {
+    function selectKanaByKey(h) {
+      const item = KANA_BY_H[h];
+      if (!item) return;
       selectedKanaItem = item;
       updateKanaInspector();
+      renderKanaGrid(); // 선택 강조 표시가 이전 글자에 남아있던 문제 수정
       speakJP(kanaScript === 'hiragana' ? item.h : item.k);
     }
 
@@ -1270,6 +1411,7 @@
         appState.masteredKana.splice(idx, 1);
       } else {
         appState.masteredKana.push(key);
+        markStudied();
       }
       saveState();
       updateKanaInspector();
@@ -1288,6 +1430,7 @@
                 <p class="text-slate-600 dark:text-slate-300 text-xs">뒤에 오는 자음을 준비하며 한 박자 숨을 멈춥니다 (받침 역할).</p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button onclick="speakJP('きって')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 きって (킷테 · 우표)</button>
+                  <button onclick="speakJP('きて')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 きて (키테 · 와 줘)</button>
                   <button onclick="speakJP('バッグ')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 バッグ (밧구 · 가방)</button>
                 </div>
               </div>
@@ -1297,15 +1440,17 @@
                 <p class="text-slate-600 dark:text-slate-300 text-xs">길이에 따라 뜻이 달라집니다. 가타카나는 장음 부호(ー)를 씁니다.</p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button onclick="speakJP('おばあさん')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 おばあさん (할머니)</button>
+                  <button onclick="speakJP('おばさん')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 おばさん (아주머니)</button>
                   <button onclick="speakJP('コーヒー')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 コーヒー (커피)</button>
                 </div>
               </div>
 
               <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 space-y-1.5">
                 <div class="font-bold text-indigo-600 dark:text-indigo-400">3. 발음 (ん / ン) · 뒤 자음에 따라 변하는 받침</div>
-                <p class="text-slate-600 dark:text-slate-300 text-xs">뒤가 ま·ば·ぱ행이면 [ㅁ], た·だ·な·ら행이면 [ㄴ], 그 외 [ㅇ] 소리.</p>
+                <p class="text-slate-600 dark:text-slate-300 text-xs">뒤가 ま·ば·ぱ행이면 [ㅁ], さ·ざ·た·だ·な·ら행이면 [ㄴ], か·が행이나 단어 끝이면 [ㅇ]에 가까운 소리.</p>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button onclick="speakJP('さんぽ')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 さんぽ (삼포 [ㅁ])</button>
+                  <button onclick="speakJP('みんな')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 みんな (민나 [ㄴ])</button>
                   <button onclick="speakJP('にほん')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 にほん (니홍 [ㅇ])</button>
                 </div>
               </div>
@@ -1316,6 +1461,7 @@
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button onclick="speakJP('カフェ')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 カフェ (카페)</button>
                   <button onclick="speakJP('パーティー')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 パーティー (파티)</button>
+                  <button onclick="speakJP('ウィーン')" class="px-2.5 py-1 rounded bg-white dark:bg-slate-700 font-jp text-xs font-bold shadow-sm">🔊 ウィーン (빈 · 비엔나)</button>
                 </div>
               </div>
             </div>
@@ -1330,13 +1476,13 @@
           ? KANA_DAKUTEN_ROWS
           : KANA_YOON_ROWS;
 
-      const colsCount = kanaCategory === 'yoon' ? 3 : 5;
+      const gridCols = kanaCategory === 'yoon' ? 'grid-cols-3' : 'grid-cols-5';
       let html = `<div class="space-y-2">`;
 
       rows.forEach(r => {
         html += `<div class="flex items-center gap-2">
-          <div class="w-16 sm:w-20 flex-shrink-0 text-[11px] font-bold text-slate-400 dark:text-slate-500 text-right pr-1">${r.row}</div>
-          <div class="flex-1 grid grid-cols-${colsCount} gap-1.5 sm:gap-2">`;
+          <div class="w-16 sm:w-20 flex-shrink-0 text-[11px] font-bold text-slate-400 dark:text-slate-500 text-right pr-1 font-jp">${r.row}</div>
+          <div class="flex-1 grid ${gridCols} gap-1.5 sm:gap-2">`;
 
         r.cells.forEach(cell => {
           if (!cell) {
@@ -1346,10 +1492,9 @@
           const char = kanaScript === 'hiragana' ? cell.h : cell.k;
           const isSelected = selectedKanaItem && selectedKanaItem.h === cell.h;
           const isMastered = appState.masteredKana.includes(cell.h);
-          const itemJson = JSON.stringify(cell).replace(/"/g, '&quot;');
 
           html += `
-            <button onclick="selectKanaCell(${itemJson})" class="relative h-14 sm:h-16 rounded-xl border flex flex-col items-center justify-center transition active:scale-95 ${
+            <button onclick="selectKanaByKey('${cell.h}')" aria-label="${cell.h} ${cell.ro}" class="relative h-14 sm:h-16 rounded-xl border flex flex-col items-center justify-center transition active:scale-95 ${
               isSelected
                 ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                 : isMastered
@@ -1370,19 +1515,50 @@
       container.innerHTML = html;
     }
 
-    // Kana Quiz
-    function getAllKanaFlat() {
-      const list = [];
-      [...KANA_BASIC_ROWS, ...KANA_DAKUTEN_ROWS].forEach(r => {
-        r.cells.forEach(c => { if (c) list.push(c); });
+    // ---- Kana Quiz ----
+    const KQ_POOL_LABEL = { basic: '청음+탁음', all: '요음 포함', weak: '약점 집중' };
+
+    function kanaCells(rowsList) {
+      return rowsList.flatMap(rows => rows.flatMap(r => r.cells.filter(Boolean)));
+    }
+    // 보기 표시용: '하 (조사:와)' → '하'
+    function quizLabel(cell) {
+      return cell.ko.replace(/\s*\(.*\)\s*/, '').trim();
+    }
+
+    function getQuizPools() {
+      const basic = kanaCells([KANA_BASIC_ROWS, KANA_DAKUTEN_ROWS]);
+      const all = kanaCells([KANA_BASIC_ROWS, KANA_DAKUTEN_ROWS, KANA_YOON_ROWS]);
+      if (kqPool === 'basic') return { targets: basic, distractors: basic };
+      if (kqPool === 'all') return { targets: all, distractors: all };
+      const missed = all.filter(c => (appState.kanaMisses[c.h] || 0) > 0);
+      const notMastered = all.filter(c => !appState.masteredKana.includes(c.h));
+      const targets = missed.length >= 3 ? missed : (notMastered.length ? notMastered : all);
+      return { targets, distractors: all };
+    }
+
+    function renderKqPoolButtons() {
+      document.querySelectorAll('.kq-pool-btn').forEach(btn => {
+        const p = btn.dataset.kqpool;
+        const missCount = Object.values(appState.kanaMisses).filter(v => v > 0).length;
+        btn.textContent = p === 'weak' && missCount ? `${KQ_POOL_LABEL[p]} (${missCount})` : KQ_POOL_LABEL[p];
+        btn.className = 'kq-pool-btn px-2 py-0.5 rounded transition ' + (p === kqPool
+          ? 'bg-indigo-600 text-white'
+          : 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-600');
       });
-      return list;
+    }
+
+    function setKanaQuizPool(pool) {
+      kqPool = pool;
+      renderKqPoolButtons();
+      nextKanaQuiz();
     }
 
     function openKanaQuiz() {
       kqScore = 0;
       document.getElementById('kqScore').textContent = '0';
       document.getElementById('kanaQuizModal').classList.remove('hidden');
+      renderKqPoolButtons();
       nextKanaQuiz();
     }
 
@@ -1391,45 +1567,59 @@
     }
 
     function nextKanaQuiz() {
-      const pool = getAllKanaFlat();
-      const target = pool[Math.floor(Math.random() * pool.length)];
+      const { targets, distractors } = getQuizPools();
+      let target = pick(targets);
+      for (let i = 0; i < 10 && targets.length > 1 && currentKanaQuiz && target.h === currentKanaQuiz.h; i++) {
+        target = pick(targets);
+      }
       const char = kanaScript === 'hiragana' ? target.h : target.k;
-      currentKanaQuiz = { ...target, char };
+      currentKanaQuiz = { ...target, char, label: quizLabel(target) };
+      kqAnswered = false;
 
       document.getElementById('kqChar').textContent = char;
       document.getElementById('kqFeedback').textContent = '';
 
-      const options = [target.ko];
-      while (options.length < 4) {
-        const rand = pool[Math.floor(Math.random() * pool.length)].ko;
-        if (!options.includes(rand)) options.push(rand);
+      const options = [currentKanaQuiz.label];
+      for (let guard = 0; options.length < 4 && guard < 300; guard++) {
+        const l = quizLabel(pick(distractors));
+        if (!options.includes(l)) options.push(l);
       }
-      options.sort(() => Math.random() - 0.5);
+      shuffle(options);
 
-      const optContainer = document.getElementById('kqOptions');
-      optContainer.innerHTML = options.map(opt => `
-        <button onclick="answerKanaQuiz('${opt}', this)" class="py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-indigo-500 text-sm font-bold transition">
-          ${opt}
+      // 정답을 소리로 미리 들려주면 '읽기' 퀴즈가 되지 않으므로 자동 재생하지 않음 (힌트 버튼으로 듣기)
+      document.getElementById('kqOptions').innerHTML = options.map((opt, i) => `
+        <button data-opt="${escapeHtml(opt)}" onclick="answerKanaQuiz(this)" class="relative py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-indigo-500 text-sm font-bold transition">
+          <span class="absolute left-2 top-1 text-[10px] text-slate-400 hidden sm:inline">${i + 1}</span>${escapeHtml(opt)}
         </button>
       `).join('');
-
-      speakJP(char);
     }
 
-    function answerKanaQuiz(selected, btnEl) {
+    function answerKanaQuiz(btnEl) {
+      if (kqAnswered || !currentKanaQuiz) return; // 같은 문제에서 정답을 여러 번 눌러 점수가 쌓이던 문제 수정
+      kqAnswered = true;
+      const correct = btnEl.dataset.opt === currentKanaQuiz.label;
       const fb = document.getElementById('kqFeedback');
-      if (selected === currentKanaQuiz.ko) {
+      document.querySelectorAll('#kqOptions button').forEach(b => {
+        b.disabled = true;
+        if (b.dataset.opt === currentKanaQuiz.label) b.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+      });
+      const h = currentKanaQuiz.h;
+      if (correct) {
         kqScore += 10;
         document.getElementById('kqScore').textContent = kqScore;
-        btnEl.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        if (appState.kanaMisses[h]) appState.kanaMisses[h] -= 1;
         fb.className = 'text-center text-xs font-bold text-emerald-600 dark:text-emerald-400';
-        fb.textContent = `정답입니다! (${currentKanaQuiz.char} = ${currentKanaQuiz.ko})`;
-        speakJP(currentKanaQuiz.char);
+        fb.textContent = `정답입니다! (${currentKanaQuiz.char} = ${currentKanaQuiz.label} · ${currentKanaQuiz.ro})`;
       } else {
         btnEl.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+        appState.kanaMisses[h] = (appState.kanaMisses[h] || 0) + 1;
         fb.className = 'text-center text-xs font-bold text-rose-600 dark:text-rose-400';
-        fb.textContent = `오답! 정답은 "${currentKanaQuiz.ko}" 입니다.`;
+        fb.textContent = `오답! ${currentKanaQuiz.char} = "${currentKanaQuiz.label}" (${currentKanaQuiz.ro})`;
       }
+      speakJP(currentKanaQuiz.char);
+      markStudied();
+      saveState();
+      renderKqPoolButtons();
     }
 
     /* ==========================================================================
@@ -1446,17 +1636,19 @@
       renderNumbersTable();
     }
 
+    function speakNumberItem(i) {
+      const item = NUMBERS_DATA[numSubTab][i];
+      if (item) speakJP(item.jp); // '/'로 나뉜 읽기를 모두 읽어줌
+    }
+
     function renderNumbersTable() {
       const rows = NUMBERS_DATA[numSubTab];
       const container = document.getElementById('numbersTableContainer');
-      let html = `
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-      `;
-      rows.forEach(item => {
+      let html = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">`;
+      rows.forEach((item, i) => {
         const isException = item.note.includes('★');
-        const speakText = item.jp.split('/')[0].trim();
         html += `
-          <button onclick="speakJP('${speakText}')" class="p-3 rounded-xl border text-left transition active:scale-[0.99] flex items-center justify-between gap-2 ${
+          <button onclick="speakNumberItem(${i})" class="p-3 rounded-xl border text-left transition active:scale-[0.99] flex items-center justify-between gap-2 ${
             isException
               ? 'bg-amber-50/70 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800/60 hover:border-amber-400'
               : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700 hover:border-indigo-400'
@@ -1464,7 +1656,7 @@
             <div>
               <div class="flex items-center gap-2">
                 <span class="text-sm font-extrabold text-slate-900 dark:text-white">${item.num}</span>
-                ${item.note ? `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded ${isException ? 'bg-amber-200/80 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${item.note}</span>` : ''}
+                ${item.note ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isException ? 'bg-amber-200/80 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${item.note}</span>` : ''}
               </div>
               <div class="font-jp text-sm font-bold text-indigo-700 dark:text-indigo-300 mt-1">${item.jp}</div>
               <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item.ko}</div>
@@ -1477,9 +1669,145 @@
       container.innerHTML = html;
     }
 
+    // ---- 랜덤 숫자 읽기 생성기 (가격·시각·날짜·인원) ----
+    const N_ONES_JP = ['', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう'];
+    const N_ONES_KO = ['', '이치', '니', '산', '욘', '고', '로쿠', '나나', '하치', '큐-'];
+    const N_TENS_JP = ['', 'じゅう', 'にじゅう', 'さんじゅう', 'よんじゅう', 'ごじゅう', 'ろくじゅう', 'ななじゅう', 'はちじゅう', 'きゅうじゅう'];
+    const N_TENS_KO = ['', '쥬-', '니쥬-', '산쥬-', '욘쥬-', '고쥬-', '로쿠쥬-', '나나쥬-', '하치쥬-', '큐-쥬-'];
+    const N_HUND_JP = ['', 'ひゃく', 'にひゃく', 'さんびゃく', 'よんひゃく', 'ごひゃく', 'ろっぴゃく', 'ななひゃく', 'はっぴゃく', 'きゅうひゃく'];
+    const N_HUND_KO = ['', '햐쿠', '니햐쿠', '삼뱌쿠', '욘햐쿠', '고햐쿠', '롯퍄쿠', '나나햐쿠', '핫퍄쿠', '큐-햐쿠'];
+    const N_THOU_JP = ['', 'せん', 'にせん', 'さんぜん', 'よんせん', 'ごせん', 'ろくせん', 'ななせん', 'はっせん', 'きゅうせん'];
+    const N_THOU_KO = ['', '센', '니센', '산젠', '욘센', '고센', '로쿠센', '나나센', '핫센', '큐-센'];
+
+    // 한글 받침 ㄴ → ㅁ (さん+まん = 삼만)
+    function nasalToM(ko) {
+      const last = ko.charCodeAt(ko.length - 1) - 0xAC00;
+      if (last < 0 || last > 11171 || last % 28 !== 4) return ko;
+      return ko.slice(0, -1) + String.fromCharCode(0xAC00 + last - 4 + 16);
+    }
+
+    function readUnder10000(n) {
+      const th = Math.floor(n / 1000), hu = Math.floor(n / 100) % 10, te = Math.floor(n / 10) % 10, on = n % 10;
+      const jp = [], ko = [];
+      if (th) { jp.push(N_THOU_JP[th]); ko.push(N_THOU_KO[th]); }
+      if (hu) { jp.push(N_HUND_JP[hu]); ko.push(N_HUND_KO[hu]); }
+      if (te || on) { jp.push(N_TENS_JP[te] + N_ONES_JP[on]); ko.push(N_TENS_KO[te] + N_ONES_KO[on]); }
+      return { jp, ko };
+    }
+
+    function readJpNumber(n) { // 1 ~ 99,999,999
+      const man = Math.floor(n / 10000), rest = n % 10000;
+      const jp = [], ko = [];
+      if (man) {
+        const r = readUnder10000(man);
+        jp.push(r.jp.join('') + 'まん');
+        ko.push(nasalToM(r.ko.join('')) + '만');
+      }
+      if (rest) {
+        const r = readUnder10000(rest);
+        jp.push(...r.jp);
+        ko.push(...r.ko);
+      }
+      return { jp, ko };
+    }
+
+    function readYen(n) {
+      const r = readJpNumber(n);
+      const last = r.jp.length - 1;
+      if (n % 10 === 4) { // 4엔은 よえん
+        r.jp[last] = r.jp[last].replace(/よん$/, 'よ');
+        r.ko[last] = r.ko[last].replace(/욘$/, '요');
+      }
+      r.jp[last] += 'えん';
+      r.ko[last] += '엔';
+      return { jp: r.jp.join(' '), ko: r.ko.join(' ') };
+    }
+
+    const H_ONES_JP = ['', 'いち', 'に', 'さん', 'よ', 'ご', 'ろく', 'しち', 'はち', 'く'];
+    const H_ONES_KO = ['', '이치', '니', '산', '요', '고', '로쿠', '시치', '하치', '쿠'];
+    function readHour(h) { // 1~23
+      const t = Math.floor(h / 10), o = h % 10;
+      return {
+        jp: ['', 'じゅう', 'にじゅう'][t] + H_ONES_JP[o] + 'じ',
+        ko: ['', '쥬-', '니쥬-'][t] + H_ONES_KO[o] + '지'
+      };
+    }
+
+    const M_ONES_JP = ['', 'いっぷん', 'にふん', 'さんぷん', 'よんぷん', 'ごふん', 'ろっぷん', 'ななふん', 'はっぷん', 'きゅうふん'];
+    const M_ONES_KO = ['', '입푼', '니훈', '삼푼', '욤푼', '고훈', '롯푼', '나나훈', '핫푼', '큐-훈'];
+    const M_TENS_ONLY_JP = ['', 'じゅっぷん', 'にじゅっぷん', 'さんじゅっぷん', 'よんじゅっぷん', 'ごじゅっぷん'];
+    const M_TENS_ONLY_KO = ['', '쥽푼', '니쥽푼', '산쥽푼', '욘쥽푼', '고쥽푼'];
+    function readMinute(m) { // 1~59
+      const t = Math.floor(m / 10), o = m % 10;
+      if (o === 0) return { jp: M_TENS_ONLY_JP[t], ko: M_TENS_ONLY_KO[t] };
+      return { jp: N_TENS_JP[t] + M_ONES_JP[o], ko: N_TENS_KO[t] + M_ONES_KO[o] };
+    }
+
+    const MONTH_JP = ['', 'いちがつ', 'にがつ', 'さんがつ', 'しがつ', 'ごがつ', 'ろくがつ', 'しちがつ', 'はちがつ', 'くがつ', 'じゅうがつ', 'じゅういちがつ', 'じゅうにがつ'];
+    const MONTH_KO = ['', '이치가츠', '니가츠', '산가츠', '시가츠', '고가츠', '로쿠가츠', '시치가츠', '하치가츠', '쿠가츠', '쥬-가츠', '쥬-이치가츠', '쥬-니가츠'];
+    const MONTH_DAYS = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const DAY_SPECIAL = {
+      1: ['ついたち', '츠이타치'], 2: ['ふつか', '후츠카'], 3: ['みっか', '밋카'], 4: ['よっか', '욧카'],
+      5: ['いつか', '이츠카'], 6: ['むいか', '무이카'], 7: ['なのか', '나노카'], 8: ['ようか', '요-카'],
+      9: ['ここのか', '코코노카'], 10: ['とおか', '토-카'], 14: ['じゅうよっか', '쥬-욧카'],
+      20: ['はつか', '하츠카'], 24: ['にじゅうよっか', '니쥬-욧카']
+    };
+    function readDay(d) {
+      if (DAY_SPECIAL[d]) return { jp: DAY_SPECIAL[d][0], ko: DAY_SPECIAL[d][1] };
+      const t = Math.floor(d / 10), o = d % 10;
+      return {
+        jp: ['', 'じゅう', 'にじゅう', 'さんじゅう'][t] + H_ONES_JP[o] + 'にち',
+        ko: ['', '쥬-', '니쥬-', '산쥬-'][t] + H_ONES_KO[o] + '니치'
+      };
+    }
+
+    const PEOPLE_READ = [null, ['ひとり', '히토리'], ['ふたり', '후타리'], ['さんにん', '산닌'], ['よにん', '요닌'], ['ごにん', '고닌'], ['ろくにん', '로쿠닌'], ['ななにん', '나나닌'], ['はちにん', '하치닌']];
+    const CUPS_READ = [null, ['いっぱい', '잇파이'], ['にはい', '니하이'], ['さんばい', '삼바이'], ['よんはい', '욘하이'], ['ごはい', '고하이'], ['ろっぱい', '롯파이'], ['ななはい', '나나하이'], ['はっぱい', '핫파이'], ['きゅうはい', '큐-하이'], ['じゅっぱい', '쥽파이']];
+
+    function makeRandomChallenge() {
+      const type = pick(['curated', 'price', 'price', 'time', 'date', 'people']);
+      if (type === 'price') {
+        const tier = pick([[100, 999, 1], [100, 999, 10], [100, 999, 100]]);
+        const n = randInt(tier[0], tier[1]) * tier[2];
+        const y = readYen(n);
+        return { cat: '가격 읽기 · 랜덤', prompt: `${n.toLocaleString('ko-KR')}엔입니다`, jp: `${y.jp}です`, ko: `${y.ko}데스` };
+      }
+      if (type === 'time') {
+        const h = randInt(1, 23);
+        const m = Math.random() < 0.6 ? randInt(0, 11) * 5 : randInt(1, 59);
+        const hr = readHour(h);
+        const dep = Math.random() < 0.5;
+        const mn = m ? readMinute(m) : { jp: 'ちょうど', ko: '쵸-도' };
+        return {
+          cat: '시각 읽기 · 랜덤',
+          prompt: `${h}시 ${m ? m + '분' : '정각'}${dep ? ' 출발' : ''}`,
+          jp: `${hr.jp} ${mn.jp}${dep ? ' はつ' : ''}`,
+          ko: `${hr.ko} ${mn.ko}${dep ? ' 하츠' : ''}`
+        };
+      }
+      if (type === 'date') {
+        const mo = randInt(1, 12);
+        const special = Object.keys(DAY_SPECIAL).map(Number);
+        const d = Math.random() < 0.5 ? pick(special) : randInt(1, MONTH_DAYS[mo]);
+        const dd = readDay(d);
+        return { cat: '날짜 읽기 · 랜덤', prompt: `${mo}월 ${d}일`, jp: `${MONTH_JP[mo]} ${dd.jp}`, ko: `${MONTH_KO[mo]} ${dd.ko}` };
+      }
+      if (type === 'people') {
+        const p = randInt(1, 8), c = randInt(1, 10);
+        return {
+          cat: '식당 인원 & 주문 · 랜덤',
+          prompt: `${p}명입니다 / 생맥주 ${c}잔 주세요`,
+          jp: `${PEOPLE_READ[p][0]}です / なまビールを ${CUPS_READ[c][0]} ください`,
+          ko: `${PEOPLE_READ[p][1]}데스 / 나마비-루오 ${CUPS_READ[c][1]} 쿠다사이`
+        };
+      }
+      return pick(NUMBER_CHALLENGES);
+    }
+
     function generateRandomNumberChallenge() {
-      currentChallengeIdx = (currentChallengeIdx + 1) % NUMBER_CHALLENGES.length;
-      const item = NUMBER_CHALLENGES[currentChallengeIdx];
+      let item = makeRandomChallenge();
+      for (let i = 0; i < 5 && currentChallenge && item.prompt === currentChallenge.prompt; i++) item = makeRandomChallenge();
+      currentChallenge = item;
       document.getElementById('ncCategory').textContent = item.cat;
       document.getElementById('ncPrompt').textContent = item.prompt;
       document.getElementById('ncJp').textContent = item.jp;
@@ -1488,31 +1816,39 @@
     }
 
     function revealNumberChallenge() {
-      const item = NUMBER_CHALLENGES[currentChallengeIdx];
+      if (!currentChallenge) return;
       document.getElementById('ncAnswer').classList.remove('hidden');
-      speakJP(item.jp.replace('/', '。'));
+      speakJP(currentChallenge.jp);
+      markStudied();
     }
 
     /* ==========================================================================
        7. MODULE 3: GRAMMAR FILL-IN-THE-BLANK DRILL
        ========================================================================== */
+    function currentGrammarItem() {
+      return GRAMMAR_DRILLS[grammarDrillIdx % GRAMMAR_DRILLS.length];
+    }
+
     function renderGrammarDrill() {
-      const item = GRAMMAR_DRILLS[grammarDrillIdx % GRAMMAR_DRILLS.length];
+      const item = currentGrammarItem();
+      grammarAnswered = false;
+      const options = shuffle([...item.options]);
       const box = document.getElementById('grammarDrillBox');
       box.innerHTML = `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
+            <div class="text-[11px] font-bold text-slate-400">${(grammarDrillIdx % GRAMMAR_DRILLS.length) + 1} / ${GRAMMAR_DRILLS.length}</div>
             <div class="font-jp text-lg sm:text-xl font-black text-slate-900 dark:text-white">${item.q}</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">${item.hint}</div>
           </div>
-          <button onclick="speakJP('${item.full}')" class="self-start px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-bold">
-            🔊 문장 듣기
+          <button onclick="speakJP(currentGrammarItem().full)" class="self-start px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-bold">
+            🔊 힌트: 문장 듣기
           </button>
         </div>
-        <div class="grid grid-cols-4 gap-2 pt-1">
-          ${item.options.map(opt => `
-            <button onclick="checkGrammarAnswer('${opt}', this)" class="py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-jp text-base font-black hover:border-indigo-500 transition">
-              ${opt}
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+          ${options.map(opt => `
+            <button data-opt="${escapeHtml(opt)}" onclick="checkGrammarAnswer(this)" class="py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-jp text-base font-black hover:border-indigo-500 transition disabled:opacity-60">
+              ${escapeHtml(opt)}
             </button>
           `).join('')}
         </div>
@@ -1520,21 +1856,26 @@
       `;
     }
 
-    function checkGrammarAnswer(selected, btn) {
-      const item = GRAMMAR_DRILLS[grammarDrillIdx % GRAMMAR_DRILLS.length];
+    function checkGrammarAnswer(btn) {
+      if (grammarAnswered) return; // 정답을 연타해 점수가 중복되던 문제 수정
+      const item = currentGrammarItem();
       const fb = document.getElementById('grammarFeedback');
-      if (selected === item.ans) {
+      if (btn.dataset.opt === item.ans) {
+        grammarAnswered = true;
         grammarScore++;
         document.getElementById('grammarScore').textContent = grammarScore;
         btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        document.querySelectorAll('#grammarDrillBox [data-opt]').forEach(b => { b.disabled = true; });
         fb.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
         fb.textContent = `정답! ${item.full} (${item.ko})`;
         speakJP(item.full);
+        markStudied();
         setTimeout(() => {
           grammarDrillIdx++;
           renderGrammarDrill();
-        }, 1600);
+        }, 1800);
       } else {
+        btn.disabled = true;
         btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
         fb.className = 'text-xs font-bold text-rose-600 dark:text-rose-400';
         fb.textContent = '다시 생각해 보세요! 문장 성분(주어/목적어/장소/시간)을 확인하세요.';
@@ -1573,6 +1914,7 @@
         playShadowPhrase();
       } else {
         clearTimeout(shadowLoopTimer);
+        speechToken++; // 대기 중인 반복 콜백 무효화
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       }
     }
@@ -1592,11 +1934,14 @@
     function playShadowPhrase() {
       if (!currentShadowPhrase) return;
       clearTimeout(shadowLoopTimer);
+      markStudied();
+      // 반복 모드: 문장 길이에 비례해 따라 말할 시간을 줌
+      const pause = Math.min(4000, 1200 + currentShadowPhrase.jp.length * 60);
       speakJP(currentShadowPhrase.jp, null, () => {
         if (shadowLoop) {
           shadowLoopTimer = setTimeout(() => {
             if (shadowLoop) playShadowPhrase();
-          }, 1200);
+          }, pause);
         }
       });
     }
@@ -1607,9 +1952,12 @@
       speakJP(currentShadowPhrase.jp, 0.7);
     }
 
+    const normalizeJp = s => String(s).replace(/[。、！？!?\s]/g, '');
+
     function addCurrentPhraseToSRS() {
       if (!currentShadowPhrase) return;
-      const exists = appState.srsDeck.some(c => c.front === currentShadowPhrase.jp);
+      const key = normalizeJp(currentShadowPhrase.jp);
+      const exists = appState.srsDeck.some(c => normalizeJp(c.front) === key);
       if (exists) {
         showToast('이미 SRS 복습 덱에 들어있는 문장입니다.');
         return;
@@ -1634,9 +1982,10 @@
       const filtered = TRAVEL_PHRASES.filter(p => {
         const matchCat = phraseCategory === 'all' || p.cat === phraseCategory;
         const matchKw = !keyword
-          || p.jp.includes(keyword)
+          || p.jp.toLowerCase().includes(keyword)
           || p.pron.toLowerCase().includes(keyword)
           || p.ko.toLowerCase().includes(keyword)
+          || p.catLabel.toLowerCase().includes(keyword)
           || (p.tip && p.tip.toLowerCase().includes(keyword));
         return matchCat && matchKw;
       });
@@ -1674,11 +2023,41 @@
     }
 
     /* ==========================================================================
-       9. MODULE 5: SM-2 SPACED REPETITION REVIEW
+       9. MODULE 5: SM-2 기반 SPACED REPETITION REVIEW
        ========================================================================== */
+    const MINUTE_MS = 60 * 1000;
+    const DAY_MS = 86400 * 1000;
+
     function getDueCards() {
       const now = Date.now();
-      return appState.srsDeck.filter(c => c.due <= now);
+      return appState.srsDeck.filter(c => c.due <= now).sort((a, b) => a.due - b.due);
+    }
+
+    // 평가(1~4)에 따른 다음 일정 계산 (SM-2 변형). 버튼에 실제 간격을 미리 보여주기 위해 순수 함수로 분리
+    function scheduleCard(card, q) {
+      const { interval, ease, reps } = card;
+      if (q === 1) {
+        return { interval: 0, ease: Math.max(1.3, ease - 0.2), reps: 0, offset: MINUTE_MS };
+      }
+      if (q === 2) {
+        const iv = interval < 1 ? 0.5 : Math.max(1, Math.round(interval * 1.2));
+        return { interval: iv, ease: Math.max(1.3, ease - 0.15), reps: reps + 1, offset: iv * DAY_MS };
+      }
+      if (q === 3) {
+        const iv = interval < 1 ? 1 : interval < 3 ? 3 : Math.round(interval * ease);
+        return { interval: iv, ease, reps: reps + 1, offset: iv * DAY_MS };
+      }
+      const newEase = Math.min(3.0, ease + 0.15);
+      const iv = interval < 1 ? 4 : Math.max(interval + 1, Math.round(interval * newEase * 1.3));
+      return { interval: iv, ease: newEase, reps: reps + 1, offset: iv * DAY_MS };
+    }
+
+    function formatDuration(ms) {
+      if (ms < 60 * MINUTE_MS) return `${Math.max(1, Math.round(ms / MINUTE_MS))}분 후`;
+      if (ms < DAY_MS) return `${Math.round(ms / (60 * MINUTE_MS))}시간 후`;
+      const days = Math.round(ms / DAY_MS);
+      if (days < 30) return `${days}일 후`;
+      return `${Math.round(days / 30)}개월 후`;
     }
 
     function setSrsDirection(dir) {
@@ -1699,12 +2078,26 @@
       saveState();
       srsCardFlipped = false;
       renderSrsStage();
-      showToast('모든 카드가 복습 대기열로 초기화되었습니다.');
+      showToast('모든 카드가 복습 대기열에 올라왔습니다. (학습 간격 기록은 유지)');
+    }
+
+    function speakCurrentSrs() {
+      if (currentSrsCard) speakJP(currentSrsCard.front);
+    }
+
+    function deleteCurrentSrsCard() {
+      if (!currentSrsCard) return;
+      if (!confirm('이 카드를 복습 덱에서 삭제할까요?')) return;
+      appState.srsDeck = appState.srsDeck.filter(c => c !== currentSrsCard);
+      srsCardFlipped = false;
+      saveState();
+      renderSrsStage();
+      showToast('카드를 삭제했습니다.');
     }
 
     function renderSrsStage() {
       const dueCards = getDueCards();
-      const masteredCount = appState.srsDeck.filter(c => c.reps >= 2).length;
+      const masteredCount = appState.srsDeck.filter(c => c.interval >= 7).length;
       document.getElementById('srsDueStat').textContent = dueCards.length;
       document.getElementById('srsMasteredStat').textContent = masteredCount;
       document.getElementById('srsTotalStat').textContent = appState.srsDeck.length;
@@ -1712,11 +2105,15 @@
       const stage = document.getElementById('srsCardStage');
       if (dueCards.length === 0) {
         currentSrsCard = null;
+        const upcoming = appState.srsDeck.map(c => c.due).sort((a, b) => a - b)[0];
+        const nextMsg = upcoming
+          ? `다음 복습: ${formatDuration(upcoming - Date.now())}`
+          : '덱이 비어 있습니다.';
         stage.innerHTML = `
           <div class="my-auto text-center space-y-3 py-6">
             <div class="text-4xl">🎉</div>
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">오늘 예정된 복습을 모두 마쳤습니다!</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">여행 회화 탭에서 원하는 문장을 추가하거나 전체 자유 복습을 진행할 수 있습니다.</p>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">지금 복습할 카드를 모두 마쳤습니다!</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${nextMsg} · 여행 회화 탭에서 문장을 추가하거나 전체 자유 복습을 진행할 수 있습니다.</p>
             <button onclick="resetAllDueForPractice()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">
               전체 카드 다시 복습하기
             </button>
@@ -1726,23 +2123,28 @@
       }
 
       currentSrsCard = dueCards[0];
+      const c = currentSrsCard;
       const isJpFront = srsDirection === 'jp-ko';
-      const questionText = isJpFront ? currentSrsCard.front : currentSrsCard.back;
-      const answerMain = isJpFront ? currentSrsCard.back : currentSrsCard.front;
+      const questionText = escapeHtml(isJpFront ? c.front : c.back);
+      const answerMain = escapeHtml(isJpFront ? c.back : c.front);
+      const label = q => formatDuration(scheduleCard(c, q).offset);
 
       stage.innerHTML = `
-        <div class="flex items-center justify-between text-xs">
-          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">${currentSrsCard.tag}</span>
-          <span class="text-slate-400 font-semibold">남은 카드: ${dueCards.length}장</span>
+        <div class="flex items-center justify-between text-xs gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">${escapeHtml(c.tag)}</span>
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400 font-semibold">남은 카드: ${dueCards.length}장</span>
+            <button onclick="deleteCurrentSrsCard()" title="덱에서 삭제" class="px-2 py-0.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-bold">삭제</button>
+          </div>
         </div>
 
         <div onclick="flipSrsCard()" class="cursor-pointer my-6 text-center space-y-3 select-none">
-          <div class="text-[11px] uppercase tracking-wider font-bold text-slate-400">${isJpFront ? '일본어 표현' : '한국어 의미'}</div>
+          <div class="text-[11px] uppercase tracking-wider font-bold text-slate-400">${isJpFront ? '일본어 표현' : '한국어 의미 → 일본어로 말해 보세요'}</div>
           <div class="${isJpFront ? 'font-jp text-2xl sm:text-3xl font-black' : 'text-xl sm:text-2xl font-extrabold'} text-slate-900 dark:text-white leading-snug">
             ${questionText}
           </div>
           ${isJpFront ? `
-            <button onclick="event.stopPropagation(); speakJP('${currentSrsCard.front}')" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+            <button onclick="event.stopPropagation(); speakCurrentSrs()" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-bold text-indigo-600 dark:text-indigo-400">
               🔊 발음 듣기
             </button>
           ` : ''}
@@ -1752,15 +2154,15 @@
               <div class="${!isJpFront ? 'font-jp text-xl sm:text-2xl font-black text-indigo-600 dark:text-indigo-400' : 'text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400'}">
                 ${answerMain}
               </div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">${currentSrsCard.pron}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">${escapeHtml(c.pron)}</div>
               ${!isJpFront ? `
-                <button onclick="event.stopPropagation(); speakJP('${currentSrsCard.front}')" class="mt-1 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-xs font-bold text-indigo-700 dark:text-indigo-300">
+                <button onclick="event.stopPropagation(); speakCurrentSrs()" class="mt-1 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-xs font-bold text-indigo-700 dark:text-indigo-300">
                   🔊 정답 발음 듣기
                 </button>
               ` : ''}
             </div>
           ` : `
-            <div class="pt-6 text-xs text-slate-400">카드를 터치하거나 아래 버튼을 눌러 정답 확인</div>
+            <div class="pt-6 text-xs text-slate-400">카드를 터치하거나 아래 버튼을 눌러 정답 확인 <span class="hidden sm:inline">(Space)</span></div>
           `}
         </div>
 
@@ -1772,16 +2174,16 @@
           ` : `
             <div class="grid grid-cols-4 gap-2">
               <button onclick="rateSrsCard(1)" class="py-2.5 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-extrabold">
-                다시<br><span class="text-[10px] font-normal">1분 후</span>
+                다시<br><span class="text-[10px] font-normal">${label(1)}</span>
               </button>
               <button onclick="rateSrsCard(2)" class="py-2.5 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-xs font-extrabold">
-                어려움<br><span class="text-[10px] font-normal">12시간</span>
+                어려움<br><span class="text-[10px] font-normal">${label(2)}</span>
               </button>
               <button onclick="rateSrsCard(3)" class="py-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">
-                알맞음<br><span class="text-[10px] font-normal">1일 후</span>
+                알맞음<br><span class="text-[10px] font-normal">${label(3)}</span>
               </button>
               <button onclick="rateSrsCard(4)" class="py-2.5 rounded-xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 text-xs font-extrabold">
-                쉬움<br><span class="text-[10px] font-normal">4일 후</span>
+                쉬움<br><span class="text-[10px] font-normal">${label(4)}</span>
               </button>
             </div>
           `}
@@ -1790,33 +2192,21 @@
     }
 
     function flipSrsCard() {
-      if (!currentSrsCard) return;
+      if (!currentSrsCard || srsCardFlipped) return;
       srsCardFlipped = true;
       speakJP(currentSrsCard.front);
       renderSrsStage();
     }
 
     function rateSrsCard(quality) {
-      if (!currentSrsCard) return;
-      const now = Date.now();
-      if (quality === 1) {
-        currentSrsCard.reps = 0;
-        currentSrsCard.interval = 0;
-        currentSrsCard.due = now + 60 * 1000; // 1 min
-      } else if (quality === 2) {
-        currentSrsCard.reps += 1;
-        currentSrsCard.due = now + 12 * 3600 * 1000;
-      } else if (quality === 3) {
-        currentSrsCard.reps += 1;
-        currentSrsCard.interval = currentSrsCard.interval === 0 ? 1 : Math.round(currentSrsCard.interval * currentSrsCard.ease);
-        currentSrsCard.due = now + currentSrsCard.interval * 86400 * 1000;
-      } else {
-        currentSrsCard.reps += 1;
-        currentSrsCard.ease = Math.min(3.0, currentSrsCard.ease + 0.15);
-        currentSrsCard.interval = currentSrsCard.interval === 0 ? 4 : Math.round(currentSrsCard.interval * currentSrsCard.ease * 1.3);
-        currentSrsCard.due = now + currentSrsCard.interval * 86400 * 1000;
-      }
+      if (!currentSrsCard || !srsCardFlipped) return;
+      const next = scheduleCard(currentSrsCard, quality);
+      currentSrsCard.interval = next.interval;
+      currentSrsCard.ease = next.ease;
+      currentSrsCard.reps = next.reps;
+      currentSrsCard.due = Date.now() + next.offset;
       srsCardFlipped = false;
+      markStudied();
       saveState();
       renderSrsStage();
     }
@@ -1835,14 +2225,48 @@
 
     function exportProgressJSON() {
       const ta = document.getElementById('backupTextarea');
-      ta.value = JSON.stringify(appState);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('백업 데이터가 클립보드에 복사되었습니다.');
-      } catch (e) {
-        showToast('텍스트 상자의 내용을 전체 선택해 복사해 주세요.');
+      const text = JSON.stringify(appState);
+      ta.value = text;
+      const fallback = () => {
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('백업 데이터가 클립보드에 복사되었습니다.');
+        } catch (e) {
+          showToast('텍스트 상자의 내용을 전체 선택해 복사해 주세요.');
+        }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('백업 데이터가 클립보드에 복사되었습니다.'))
+          .catch(fallback);
+      } else {
+        fallback();
       }
+    }
+
+    function downloadProgressFile() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `echodeck-backup-${localDateStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function loadProgressFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('backupTextarea').value = String(reader.result || '');
+        importProgressJSON();
+      };
+      reader.readAsText(file);
+      input.value = '';
     }
 
     function importProgressJSON() {
@@ -1850,11 +2274,17 @@
       if (!raw) return;
       try {
         const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)
+          || (!Array.isArray(parsed.srsDeck) && !Array.isArray(parsed.masteredKana))) {
+          throw new Error('Invalid');
+        }
         appState = { ...appState, ...parsed };
+        sanitizeState();
+        document.documentElement.classList.toggle('dark', appState.theme === 'dark');
         saveState();
         updateKanaInspector();
         renderKanaGrid();
+        srsCardFlipped = false;
         renderSrsStage();
         closeBackupModal();
         showToast('학습 데이터가 성공적으로 복원되었습니다!');
@@ -1864,16 +2294,57 @@
     }
 
     /* ==========================================================================
-       11. INITIALIZATION
+       11. KEYBOARD SHORTCUTS & INITIALIZATION
        ========================================================================== */
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const kqOpen = !document.getElementById('kanaQuizModal').classList.contains('hidden');
+      const backupOpen = !document.getElementById('backupModal').classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (kqOpen) closeKanaQuiz();
+        if (backupOpen) closeBackupModal();
+        return;
+      }
+      if (kqOpen) {
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          const b = document.querySelectorAll('#kqOptions button')[Number(e.key) - 1];
+          if (b) answerKanaQuiz(b);
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextKanaQuiz();
+        }
+        return;
+      }
+      if (backupOpen) return;
+      if (currentTab === 'srs' && currentSrsCard) {
+        if (!srsCardFlipped && (e.key === ' ' || e.key === 'Enter')) {
+          e.preventDefault();
+          flipSrsCard();
+        } else if (srsCardFlipped && ['1', '2', '3', '4'].includes(e.key)) {
+          rateSrsCard(Number(e.key));
+        }
+      }
+    });
+
+    function refreshTimedState() {
+      updateHeaderStats();
+      // 복습 카드가 없는 화면에 있을 때 '1분 후' 카드 등이 돌아오면 자동으로 다시 표시
+      if (currentTab === 'srs' && !currentSrsCard && getDueCards().length > 0) renderSrsStage();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       updateKanaInspector();
       renderKanaGrid();
       renderNumbersTable();
+      generateRandomNumberChallenge();
       renderGrammarDrill();
-      renderPhraseList();
+      selectShadowPhrase(currentShadowPhrase.id, false); // 초기 화면 문장과 재생 문장이 달랐던 문제 수정
       renderSrsStage();
+      setInterval(refreshTimedState, 30 * 1000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshTimedState(); });
     });
   </script>
 </body>
